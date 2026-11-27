@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Demo · nhân vật lật đật phẳng</title>
+<style>body{margin:0;background:#f6f4ee;font:600 15px/1.4 "Segoe UI",sans-serif;color:#17120f}
+main{max-width:1200px;margin:0 auto;padding:24px}svg{width:100%;height:auto;background:#fff;border:2.5px solid #17120f;border-radius:14px}</style></head>
+<body><main><h1>Demo: 3 nhân vật, khoá 24 khung/giây</h1>
+<p>Tôi đi bộ · Thầy cúng gật đầu · Cô bán hàng đang nói. Mở file này trực tiếp bằng trình duyệt.</p>
+<svg id="s" viewBox="0 0 1200 560"></svg></main>
+<script src="../engine/pegflat.js"></script>
+<script>
+const TOI  = { hair: 'topknot', hairC: '#3a2418', shirt: '#7a9a6a', pants: '#3a3a44', sash: '#b0573a', marks: ['freckles'], details: ['patch'], seed: 3, voice: 'M' };
+const THAY = { hair: 'bald', hairC: '#d8d4cc', beard: 'long', marks: ['wrinkles', 'browsWhite'], shirt: '#6a2a22', pants: '#2a2420', outfit: 'ao', sash: '#d9b24a', expr: 'tired', seed: 71 };
+const CO   = { hair: 'ponytail', hairC: '#2a1a14', shirt: '#d9a441', pants: '#3a2e2a', trim: '#a8532e', marks: ['mole', 'earring'], details: ['pocket'], expr: 'happy', seed: 81 };
+const svg = document.getElementById('s'), t0 = performance.now();
+function frame(now) {
+  const t = Math.floor(((now - t0) / 1000) * 24) / 24;          // khoá theo khung: chuyển động giật nhịp kiểu vẽ tay
+  const x = 130 + ((t * 90) % 420);
+  svg.innerHTML =
+    `<rect x="0" y="500" width="1200" height="60" fill="#efe9dc"/>` +
+    flatChar(x, 500, 0.8, Object.assign({}, TOI, { t, walk: true })) +
+    flatChar(760, 500, 0.8, Object.assign({}, THAY, { t, tilt: FLAT.MOTION.nod(t).tilt, pose: 'staff' })) +
+    flatChar(1060, 500, 0.8, Object.assign({}, CO, { t, talk: true, pose: 'wave', flip: true }));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>
