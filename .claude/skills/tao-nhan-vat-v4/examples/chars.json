@@ -1,0 +1,5 @@
+[
+ {"name": "Tôi", "id": "TOI", "def": {"hair": "topknot", "hairC": "#3a2418", "shirt": "#7a9a6a", "pants": "#3a3a44", "sash": "#b0573a", "marks": ["freckles"], "details": ["patch"], "seed": 3, "voice": "M"}},
+ {"name": "Thầy cúng", "id": "THAY", "def": {"hair": "bald", "hairC": "#d8d4cc", "beard": "long", "marks": ["wrinkles", "browsWhite"], "shirt": "#6a2a22", "pants": "#2a2420", "outfit": "ao", "sash": "#d9b24a", "expr": "tired", "seed": 71, "voice": "M"}, "poses": ["staff", "pray", "stop", "point", "think", "hips"]},
+ {"name": "Cô bán hàng", "id": "CO", "def": {"hair": "ponytail", "hairC": "#2a1a14", "shirt": "#d9a441", "pants": "#3a2e2a", "trim": "#a8532e", "marks": ["mole", "earring"], "details": ["pocket"], "expr": "happy", "seed": 81, "voice": "F"}, "poses": ["hold", "wave", "beckon", "mouth", "coverEyes", "clap"]}
+]
