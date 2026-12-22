@@ -9,7 +9,7 @@ Tả nhân vật bằng lời, Claude vẽ ra một nhân vật hoạt hình 2D 
 
 ## Cài vào ứng dụng Claude
 
-1. Tải file **`tao-nhan-vat-v4.zip`** ở mục [Releases](../../releases). Đừng dùng nút Code → Download ZIP: file đó chứa cả repo nên Claude không nhận ra skill.
+1. Tải file **[tao-nhan-vat-v4.zip](https://github.com/bynne2602/2d-character-with-claude/raw/main/tao-nhan-vat-v4.zip)**. Đừng dùng nút Code → Download ZIP: file đó chứa cả repo nên Claude không nhận ra skill.
 2. Trong Claude, vào **Customize → Skills**, tải file ZIP lên và bật skill.
 3. Gõ thử: *"Dùng skill nhân vật 2D, tạo một chàng trai tóc rối, kính tròn, áo hoodie xanh, tính tò mò."*
 
@@ -45,7 +45,7 @@ Khai báo nhân vật cũ vẫn chạy và giữ phong cách cũ; muốn nét m�
 
 ```bash
 node .claude/skills/tao-nhan-vat-v4/scripts/test_engine.js   # soát engine
-python build_zip.py                                          # tạo dist/tao-nhan-vat-v4.zip
+python build_zip.py                                          # tạo lại tao-nhan-vat-v4.zip, chạy sau mỗi lần sửa skill
 ```
 
 ## Giấy phép
