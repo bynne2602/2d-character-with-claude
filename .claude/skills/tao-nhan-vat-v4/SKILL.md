@@ -1,95 +1,95 @@
 ---
 name: tao-nhan-vat-v4
-description: Tạo / thiết kế / chỉnh nhân vật hoạt hình theo chuẩn style v4 "lật đật phẳng" của dự án (không cổ, không chân, không cánh tay, đầu tròn to, viền mực đều, màu phẳng) bằng engine/pegflat.js flatChar(), rồi xuất bảng nhân vật PNG để duyệt. Dùng skill này mỗi khi người dùng nhắc tới tạo nhân vật mới, thêm vai cho tập mới, vẽ lại / chuẩn hóa nhân vật cũ sang style mới, khai báo nhân vật trong envs.js, bảng biểu cảm, động tác tay, character sheet, hoặc hỏi "nhân vật này nên trông thế nào" — kể cả khi không nói chữ "skill" hay "v4".
+description: Tạo, thiết kế, chỉnh nhân vật hoạt hình 2D và côn trùng hoạt hình theo phong cách "lật đật phẳng" (đầu tròn to, không cổ, không chân, không cánh tay, viền mực đều, màu phẳng), giữ nhân vật giống hệt nhau ở mọi cảnh, rồi xuất bảng nhân vật PNG để duyệt. Dùng mỗi khi người dùng muốn tạo nhân vật 2D, thêm vai, bảng biểu cảm, động tác tay, character sheet, vẽ côn trùng hay con vật hoạt hình, đặt nhân vật vào cảnh, làm nhân vật nói khớp giọng đọc, hoặc hỏi "nhân vật này nên trông thế nào", kể cả khi không nói chữ "skill".
 ---
 
-# Tạo nhân vật chuẩn style v4 (lật đật phẳng)
+# Tạo nhân vật lật đật phẳng
 
-Mọi nhân vật dáng người trong dự án được vẽ bằng **một hàm duy nhất** `flatChar(x, yChân, scale, khaiBáo)` trong `engine/pegflat.js`. Việc của skill là biến mô tả nhân vật (tên, tuổi, tính cách, vai trò trong truyện) thành **một khai báo JS** đúng chuẩn, xuất bảng nhân vật để người dùng duyệt, rồi đưa vào `envs.js` của tập.
+Nhân vật người vẽ bằng `flatChar(x, yChân, scale, khaiBáo)`, côn trùng bằng `flatBug(x, yĐất, scale, khaiBáo)`. Việc của skill là biến lời tả thành **một khai báo JS**, xuất bảng để người dùng duyệt, rồi dùng đúng khai báo đó ở mọi cảnh.
 
-Không vẽ nhân vật bằng SVG tay hay sửa hình trong engine chỉ để phục vụ một nhân vật — nếu thiếu kiểu tóc / phụ kiện thì thêm vào engine thành tuỳ chọn dùng chung (xem mục "Khi engine thiếu thứ cần").
+Không vẽ nhân vật bằng SVG tay: vẽ tay là nguồn gốc của việc nhân vật bị lệch giữa các cảnh. Thiếu kiểu tóc hay trang phục thì thêm vào engine thành tuỳ chọn dùng chung.
 
-## Chuẩn hình (đã được duyệt qua nhiều vòng — đừng tự đổi)
-
-| Hạng mục | Chuẩn | Vì sao |
-| --- | --- | --- |
-| Tỉ lệ | đầu = D (200 px), thân = 1,1 D, tổng cao ≈ 2,2 D | đầu to là thứ tạo chất chibi; thân dài hơn trông như người que |
-| Viền | 0,045 D ≈ 9 px, một màu mực `#17120f`, bo tròn | nét đều là chữ ký của style; nét run đã bị bỏ |
-| Cổ / chân / tay | không cổ, không chân, không cánh tay | đầu đặt thẳng lên thân; dải quần tối ở đáy thay chân |
-| Đáy thân | mép trên dải quần thẳng, mép đáy **chỉ hơi gợn ~3 px** | từng bị chê: đáy phẳng lì, đáy bo tròn đều, và đáy lồi lõm mạnh ("quá lố") |
-| Góc nhìn | ¾, mặt hướng phải; `flip: true` để quay trái | |
-| Miệng | mặc định không vẽ; chỉ hiện theo biểu cảm hoặc khi `talk` | mặt trống miệng cho cảm giác lạnh, hợp truyện ma |
-| Tóc | tóc + đầu một khối viền liền, **đối xứng hai bên** | từng bị chê: tóc lệch một bên |
-| Bàn tay | khối tròn **méo nhẹ** + một nét ngón cái ngắn, viền 5,5 px; chỉ hiện khi có `pose` | tay tròn vo và tay "củ khoai" y mẫu đều bị chê |
-| Màu | phẳng, không đổ bóng; quầng sáng (đèn, đuốc) nằm **sau** nhân vật | |
-| Mặt | không dán băng cá nhân / sticker lên mặt nhân vật chính | đã yêu cầu bỏ |
+Thư mục skill dưới đây viết là `${CLAUDE_SKILL_DIR}` (nơi chứa file này). Nếu không được thay tự động, dùng đường dẫn thật của thư mục.
 
 ## Quy trình
 
-### 1. Chốt "nét nhận diện" trước khi viết khai báo
+### 1. Chốt nét nhận diện
 
-Mỗi nhân vật cần nhận ra được ở cỡ nhỏ chỉ qua dáng — hài hước, không bôi xấu. Với từng vai, chọn:
+Mỗi vai phải nhận ra được ở cỡ nhỏ chỉ qua dáng. Chọn cho từng vai:
 
-- **Tóc + màu tóc** (khác nhau giữa các vai chính/phụ — đây là tín hiệu nhận diện mạnh nhất).
-- **Ít nhất một dấu hiệu riêng**: `marks` (tàn nhang, râu lún phún, nếp nhăn, nốt ruồi, kính, khuyên tai…) hoặc `details` / `sash` / `trim` của trang phục.
-- **Bảng màu áo** tách khỏi các vai đứng cạnh trong cùng cảnh, và tách khỏi nền (truyện ma nhiều cảnh đêm → áo đừng quá tối nếu là vai chính).
-- **Biểu cảm mặc định** (`expr`) hợp tính cách: người già mệt mỏi `tired`, kẻ xấu `angry`, trẻ con `happy`…
-- **Đạo cụ đặc trưng** nếu có (đèn bão, gậy, đuốc → `pose`).
+- **Dáng người và khuôn mặt** (`build`, `face`): trẻ em, người béo, người vai rộng không được dùng chung một thân.
+- **Tóc hoặc mũ**: tín hiệu nhận diện mạnh nhất, khác nhau giữa các vai.
+- **Trang phục** hợp nghề và bối cảnh (`outfit`, `pattern`), màu tách khỏi vai bên cạnh và khỏi nền.
+- **Một dấu hiệu riêng**: kính, râu, tàn nhang, khăn, kiểu mắt.
+- **Biểu cảm mặc định** hợp tính cách, và đạo cụ nếu có.
 
-Quần chúng mới được dùng chung khuôn qua hàm sinh `(k) => ({…})`; vai có tên thì không.
+Hai vai cùng cảnh nên khác nhau ít nhất ba mục trong năm mục trên.
 
 ### 2. Viết khai báo
 
-Đầy đủ tuỳ chọn ở `references/options.md` — đọc khi cần tra giá trị. Mẫu nhân vật chính đã duyệt:
+Đọc `references/options.md` để tra giá trị. Nhân vật mới luôn bật `fine: true`:
 
 ```js
-const TOI = { hair: 'topknot', hairC: '#3a2418', shirt: '#7a9a6a', pants: '#3a3a44', sash: '#b0573a',
-              marks: ['freckles'], details: ['patch'], seed: 3, voice: 'M' };
+const NAM = { fine: true, hair: 'messy', hairC: '#3a2418', outfit: 'hoodie', shirt: '#4a7fb5', pants: '#34384a', marks: ['glasses'], seed: 4, voice: 'M' };
 ```
 
-- `seed` khác nhau cho mỗi vai (lệch nhịp chớp mắt, lún phún râu).
-- `voice: 'M' | 'F'` nếu vai có thoại — engine tự bật `talk` khi đúng giọng đang nói.
-- Không cần `peg: true` cho engine v4; giữ lại cũng không hại nếu tập cũ còn dùng `an()`.
+Nhân vật đã dùng trong video trước mà không có `fine` thì **giữ nguyên**, trừ khi người dùng muốn đổi. Bật `fine` làm mặt nhân vật khác đi thấy rõ.
 
-### 3. Xuất bảng nhân vật và tự soát
+### 3. Xuất bảng và tự soát
 
 ```bash
-python .claude/skills/tao-nhan-vat-v4/scripts/render_sheet.py chars.json -o out/sheet.png
+python ${CLAUDE_SKILL_DIR}/scripts/render_sheet.py nhan-vat/nam.json -o out/nam.png
 ```
 
-Mẫu sẵn: `.claude/skills/tao-nhan-vat-v4/examples/chars.json` (Tôi, Thầy cúng, Cô bán hàng). `chars.json` là một mảng `[{ "name": "Tôi", "def": { …khai báo… } }, …]` (hoặc một object đơn). Script dựng HTML dùng chính `engine/pegflat.js`, chụp PNG gồm: dàn nhân vật đứng cạnh nhau, 6 biểu cảm chuẩn, và các động tác tay tiêu biểu cho từng vai. Thêm `--poses lantern,point,think` để chọn động tác, `--html` để giữ lại file HTML xem trong trình duyệt.
+Đưa được nhiều file hoặc cả thư mục. Mẫu: `examples/dan-moi.json` (sáu người, hai con bọ), `examples/chars.json` (ba vai kiểu cũ). Khai báo sai thì script dừng và chỉ chỗ sai. Cần `pip install playwright` và Chrome, Edge hoặc Chromium.
 
-Mở PNG ra nhìn (Read tool) và soát theo danh sách dưới **trước** khi đưa cho người dùng — người dùng đã phải sửa đi sửa lại nhiều chi tiết nhỏ, nên tự bắt lỗi trước là tôn trọng thời gian của họ:
+Mở PNG ra nhìn và soát **trước** khi đưa người dùng:
 
-- [ ] Tóc đối xứng, không lệch một bên; không che mất mắt.
+- [ ] Ở hàng cỡ thu nhỏ và nền tối vẫn phân biệt được các vai.
+- [ ] Tóc và mũ không che mắt; phụ kiện không đè nhau.
+- [ ] Biểu cảm nào cũng đọc ra được, kể cả khi đeo kính hoặc có râu.
 - [ ] Không có cổ, chân, cánh tay; đáy thân chỉ gợn nhẹ.
-- [ ] Các vai đứng cạnh nhau phân biệt được ngay qua tóc + màu áo.
-- [ ] Ký hiệu cảm xúc (gân giận, vạch sợ cạnh tai, mồ hôi) không bị tóc che.
-- [ ] Tay chỉ xuất hiện khi có `pose`, không tròn vo, không to quá.
-- [ ] Không có băng dán / sticker trên mặt nhân vật chính.
+- [ ] Màu áo không chìm vào nền sẽ dùng.
 
-### 4. Đưa vào tập
+### 4. Lưu khi đã duyệt
 
-Thêm khai báo vào `episodes/<tập>/envs.js`, nạp `engine/pegflat.js` trong `episode.html` (sau `kit.js`), và vẽ bằng `flatChar(x, yChân, scale, Object.assign({}, KHAI_BÁO, { t, expr, pose, … }))`. Với máy quay bám nhân vật, tâm đầu nằm ở `FLAT.HEAD_Y` (= -308) so với chân — cao hơn peg cũ (-244), nên phải cập nhật điểm neo `ANCH` trong `cine.js` nếu chuyển tập cũ sang.
+Ghi khai báo vào `nhan-vat/<tên>.json` trong thư mục làm việc của người dùng, dạng `{ "name", "id", "def" }`. Lần sau đọc lại file này, không viết lại từ trí nhớ. Trả lời bằng: file PNG, khai báo, và một dòng về nét nhận diện của mỗi vai.
 
-Trả lời người dùng bằng: bảng nhân vật (gửi file PNG), khai báo JS của từng vai, và một dòng giải thích nét nhận diện của mỗi vai.
+### 5. Đặt vào cảnh và video
 
-## Chuyển động chuẩn (24 khung/giây)
+Nạp `engine/pegflat.js` rồi `engine/flatbug.js` (chép sang thư mục dự án nếu cần), vẽ trong `<svg>`:
 
-| Động tác | Cách bật | Nhịp |
+```js
+const t = Math.floor(giây * 24) / 24;
+const diễn = FLAT.act([{ at: 0, expr: 'normal' }, { at: 2.1, expr: 'surprised', pose: 'point' }], t);
+svg.innerHTML = flatChar(400, 900, 1.2, { ...NAM, alive: true, ...diễn, mouth: FLAT.mouthAt(track, t) }) + flatBug(1100, 900, 1, { kind: 'scorpion', walk: true, t });
+```
+
+- Có giọng đọc: chạy `python ${CLAUDE_SKILL_DIR}/scripts/lipsync.py giong.wav -o giong.mouth.json` để có `track`. Chỉ cho nhân vật mấp máy khi chính họ nói; người dẫn chuyện ngoài hình thì không.
+- Đổi biểu cảm hoặc động tác bằng `FLAT.act`, để không nhảy hình đột ngột.
+- Vai đứng yên quá một giây thì bật `alive: true`.
+- Thumbnail dùng `level: 2`.
+
+## Chuẩn hình
+
+Đã duyệt qua nhiều vòng, đừng tự đổi:
+
+| Hạng mục | Chuẩn | Vì sao |
 | --- | --- | --- |
-| Đi bộ | `walk: true` | 20 khung/chu kỳ, thân nhún 2 nhịp, hơi nghiêng người, trượt ngang |
-| Gật đầu | `tilt: FLAT.MOTION.nod(t).tilt` | 20° quanh trục cổ, mỗi nhịp giữ 3 khung |
-| Run rẩy | `shiver: true` | 5 khoá, cách 2 khung, giữ cứng |
+| Tỉ lệ | đầu 200 px, thân 1,1 đầu; đổi dáng qua `build`, đầu giữ nguyên | đầu to tạo chất chibi |
+| Viền | 9 px, một màu mực `#17120f`, bo tròn | nét đều là chữ ký của phong cách |
+| Cổ, chân, tay | không có; dải tối ở đáy thay chân | |
+| Đáy thân | chỉ gợn khoảng 3 px | phẳng lì, tròn đều hay lồi lõm mạnh đều từng bị chê |
+| Góc nhìn | ¾, mặt hướng phải; `flip` để quay trái | |
+| Miệng | mặc định không vẽ; hiện theo biểu cảm hoặc khi nói | |
+| Bàn tay | tròn méo nhẹ, có nét ngón cái; riêng động tác che mặt thì xoè ngón | tay tròn vo bị chê; che mặt không có ngón thì trông như đeo kính |
+| Màu | phẳng. `fine` chỉ thêm mảng tối phẳng, không gradient | |
+| Mặt vai chính | không dán băng cá nhân hay sticker | |
 
-Khoá thời gian theo khung trước khi truyền `t` (`t = Math.floor(sec * 24) / 24`) để chuyển động giật nhịp kiểu hoạt hình vẽ tay, không trơn kiểu tween.
+Người dùng muốn khác chuẩn (ví dụ thêm cánh tay) thì làm theo, nói rõ là đang lệch chuẩn và hỏi có đổi chuẩn chung không.
 
 ## Khi engine thiếu thứ cần
 
-Chưa có trong v4: nón lá (`hat`), khăn xếp (`khan`), tóc hai bím (`pigtails`), khăn quàng (`scarf`), bút chì giắt tai, động tác cầm tiền / cầm dao. Khi một vai cần những thứ này:
-
-1. Thêm vào `engine/pegflat.js` thành tuỳ chọn dùng chung (vào bảng `HAIR`, nhánh `head()`, `body()` hoặc `hands()`), giữ đúng viền 9 px / màu phẳng / đối xứng.
-2. Ghi tên tuỳ chọn mới vào khối chú thích đầu file và vào `references/options.md`.
-3. Xuất lại bảng nhân vật để kiểm tra phụ kiện mới không phá các vai khác.
-
-Nếu yêu cầu của người dùng mâu thuẫn với bảng chuẩn ở trên (ví dụ muốn thêm cánh tay), làm theo họ — nhưng nói rõ là đang lệch chuẩn và hỏi có muốn cập nhật chuẩn chung không.
+1. Thêm thành tuỳ chọn dùng chung trong `engine/pegflat.js` (`HAIR`, `hat()`, `body()`, `handShapes()`) hoặc một mục mới trong `KIND` của `engine/flatbug.js`. Giữ viền, màu phẳng.
+2. Thêm tên vào danh sách `OPTS` hoặc `POSES` để phần soát lỗi nhận ra, và vào `references/options.md`.
+3. Chạy `node ${CLAUDE_SKILL_DIR}/scripts/test_engine.js`, rồi xuất lại bảng của các vai đã duyệt để chắc không vai nào đổi hình.

@@ -1,0 +1,10 @@
+[
+ {"name": "Nam", "id": "NAM", "def": {"fine": true, "hair": "messy", "hairC": "#3a2418", "outfit": "hoodie", "shirt": "#4a7fb5", "pants": "#34384a", "marks": ["glasses"], "seed": 4, "voice": "M"}, "poses": ["magnifier", "point", "think", "facepalm", "coverEyes", "cheer"]},
+ {"name": "Tiến sĩ Lan", "id": "LAN", "def": {"fine": true, "hair": "bob", "hairC": "#2a1a14", "face": "oval", "eyes": "lash", "eyeC": "#4f7a4a", "outfit": "blouse", "shirt": "#f6f4ee", "pants": "#4a5a78", "marks": ["earring"], "seed": 11, "voice": "F"}, "poses": ["tweezers", "point", "stop", "think", "clap", "hold"]},
+ {"name": "Bé Bông", "id": "BONG", "def": {"fine": true, "build": "child", "hair": "twinBuns", "hairC": "#5a3018", "face": "chubby", "eyeSize": 1.15, "outfit": "overalls", "shirt": "#f0b93f", "pants": "#4a6a9a", "expr": "happy", "seed": 22, "voice": "F"}, "poses": ["wave", "cheer", "mouth", "coverEyes", "hold", "clap"]},
+ {"name": "Bác Tư", "id": "TU", "def": {"fine": true, "build": "stout", "hat": "nonla", "hair": "crew", "hairC": "#d8d4cc", "nose": "round", "brows": "thick", "mustache": true, "mustacheC": "#d8d4cc", "marks": ["wrinkles"], "outfit": "shirt", "pattern": "plaid", "patternC": "#e8d9b0", "shirt": "#a8532e", "pants": "#3a2e2a", "seed": 35, "voice": "M"}, "poses": ["lantern", "hips", "stop", "scratch", "shrug", "point"]},
+ {"name": "Chị Mai", "id": "MAI", "def": {"fine": true, "build": "slim", "hair": "long", "hairC": "#1f1a1c", "face": "pointed", "eyes": "lash", "outfit": "aodai", "shirt": "#e58fa8", "pants": "#f4f1ea", "seed": 47, "voice": "F"}, "poses": ["wave", "beckon", "pray", "chest", "mouth", "clap"]},
+ {"name": "Sếp Hùng", "id": "HUNG", "def": {"fine": true, "build": "broad", "hair": "undercut", "hairC": "#1f1a1c", "face": "square", "eyes": "narrow", "brows": "thick", "nose": "long", "outfit": "suit", "shirt": "#34405a", "pants": "#262c3c", "expr": "smug", "seed": 58, "voice": "M"}, "poses": ["hips", "stop", "money", "point", "facepalm", "think"]},
+ {"name": "Bọ cạp", "bug": {"kind": "scorpion"}},
+ {"name": "Ong chúa", "bug": {"kind": "bee", "queen": true}}
+]

@@ -1,59 +1,102 @@
-# Tuỳ chọn khai báo `flatChar()` — engine/pegflat.js
+# Tuỳ chọn khai báo
 
-Nguồn sự thật là khối chú thích đầu `engine/pegflat.js`; nếu hai nơi lệch nhau, tin engine và sửa lại file này.
+Nguồn sự thật là khối chú thích đầu `engine/pegflat.js` và `engine/flatbug.js`. `FLAT.check(khaiBáo)` trả về danh sách lỗi gõ sai kèm gợi ý.
 
-## Đầu & tóc
+Mục lục: [Nét vẽ](#nét-vẽ) · [Tóc và mũ](#tóc-và-mũ) · [Mặt](#mặt) · [Biểu cảm](#biểu-cảm) · [Thân và trang phục](#thân-và-trang-phục) · [Tay](#tay) · [Nói](#nói) · [Chuyển động](#chuyển-động) · [Côn trùng](#côn-trùng-flatbug)
 
-| Khoá | Giá trị | Ghi chú |
-| --- | --- | --- |
-| `hair` | `topknot` búi + mái lởm chởm (nhân vật chính) · `short` · `crew` đầu đinh · `bowl` tóc bát úp · `bun` búi sau (nữ) · `ponytail` · `long` tóc dài thẳng · `ghostLong` tóc ma xơ xác · `bald` hói hai bên · `none` | `spiky` cũ tự đổi thành `short` |
-| `hairC` | màu hex | tóc bạc người già: `#d8d4cc`, `#e2ded6` |
-| `headband` | màu hex | khăn / băng đô ngang trán |
-| `skin` | màu hex | mặc định `#f7d8c0` |
+## Nét vẽ
+
+| Khoá | Giá trị |
+| --- | --- |
+| `fine` | `true`: mắt có tròng và đốm sáng, mũi, lông mày, má hồng, vệt sáng tóc, bóng tóc trên trán, mảng tối phẳng, nếp áo. **Dùng cho nhân vật mới.** Bỏ trống: nét phẳng như bản cũ |
+
+## Tóc và mũ
+
+| Khoá | Giá trị |
+| --- | --- |
+| `hair` (ngắn) | `short` · `sidePart` rẽ ngôi · `messy` rối · `spikyUp` dựng · `undercut` cạo bên · `crew` đầu đinh · `bowl` bát úp · `bald` hói hai bên · `none` |
+| `hair` (dài, búi) | `bob` · `long` thẳng · `wavy` xoăn sóng · `curly` xoăn bông · `ponytail` · `braid` tết · `pigtails` hai bím · `twinBuns` hai búi · `bun` búi sau · `topknot` búi đỉnh · `ghostLong` tóc ma |
+| `hairC` | màu hex; tóc bạc `#d8d4cc` |
+| `hat` (+ `hatC`) | `nonla` · `khanxep` · `cap` lưỡi trai · `beanie` len · `straw` rơm · `safety` bảo hộ. Đội mũ thì búi trên đỉnh tự ẩn |
+| `headband` | màu băng đô |
 
 ## Mặt
 
 | Khoá | Giá trị |
 | --- | --- |
-| `expr` | **6 chuẩn**: `normal` · `happy` · `angry` · `sad` · `surprised` · `scared` — **phụ**: `tired` (mí sụp) · `closed` · `squeeze` (nhắm tịt "> <") · `hollow` (ma, hốc mắt đen). Tên cũ `calm`/`smile`/`stern` vẫn chạy |
-| `marks` | `freckles` · `stubble` · `wrinkles` · `mole` · `scar` · `glasses` · `earring` · `browsWhite` (lông mày bạc) · `bandaid` (đừng dùng cho vai chính) |
-| `beard` | `goatee` · `long` (+ `beardC`) |
-| `mustache` | `true` (+ `mustacheC`) |
-| `look` | lệch con ngươi (px), âm = nhìn trái |
-| `blink` | `true` ép nhắm; mặc định tự chớp theo `seed` |
-| `talk` | `true` bật miệng nói (hoặc dùng `voice`) |
+| `face` | `round` (mặc định) · `oval` · `pointed` cằm nhọn · `square` hàm vuông · `chubby` má phính |
+| `eyes` (+ `eyeC`) | `dot` chấm đen · `big` to có tròng · `lash` có mi · `narrow` hẹp dài |
+| `eyeSize` / `eyeGap` | 0.8–1.5 (mặc định 1) / khoảng cách hai mắt (mặc định 60) |
+| `nose` | `none` · `dot` · `round` · `long` |
+| `brows` | `none` · `thin` · `thick` |
+| `blush` | `true` / `false` má hồng |
+| `skin` | màu hex, mặc định `#f7d8c0` |
+| `marks` | `freckles` · `stubble` · `wrinkles` · `mole` · `scar` · `glasses` tròn · `squareGlasses` · `sunglasses` · `earring` · `browsWhite` · `bandaid` (đừng dùng cho vai chính) |
+| `beard` (+ `beardC`) / `mustache` (+ `mustacheC`) | `goatee` · `long` / `true` |
 
-## Thân & trang phục
+## Biểu cảm
+
+`expr`: `normal` · `happy` · `angry` · `sad` · `surprised` · `scared` · `tired` · `closed` · `squeeze` nhắm tịt · `suspicious` nghi ngờ · `disgust` ghê · `smug` đắc ý · `cry` khóc to · `hollow` ma.
+
+`level: 2` là bản mạnh, dành cho thumbnail và cao trào.
+
+## Thân và trang phục
 
 | Khoá | Giá trị |
 | --- | --- |
-| `shirt` / `pants` | màu hex áo / dải quần ở đáy |
-| `outfit` | `shirt` (mặc định: áo khoác mở cổ, ve sẫm, lộ áo trong) · `ao` (áo cài chéo, tự có đai sẫm) |
-| `sash` | màu đai lưng thắt nút (áo `ao` có sẵn đai nếu bỏ trống) |
-| `trim` | màu ve áo / viền cổ (mặc định = áo sẫm hơn) |
-| `details` | `patch` miếng vá · `pocket` · `buttons` · `apron` tạp dề · `strap` dây đeo chéo · `thocam` dải thổ cẩm (+ `thocam: [nền, viền, hoa]`) |
+| `build` | `normal` · `child` · `slim` · `tall` · `stout` · `broad` vai rộng |
+| `outfit` | `shirt` áo khoác mở cổ · `ao` cài chéo · `tee` · `blouse` phòng thí nghiệm · `hoodie` · `suit` vest · `sweater` len · `overalls` yếm (màu yếm = `pants`) · `puffer` áo phao · `student` đồng phục · `dress` váy xoè · `aodai` |
+| `shirt` / `pants` / `trim` | màu áo / quần / phần nhấn (ve áo, cà vạt, khăn quàng, viền váy tuỳ `outfit`) |
+| `pattern` (+ `patternC`) | `stripes` · `plaid` · `dots` · `flowers` |
+| `sash` / `scarf` | màu đai lưng / khăn quàng cổ |
+| `details` | `patch` · `pocket` · `buttons` · `apron` · `strap` · `thocam` (+ `thocam: [nền, viền, hoa]`) · `plain` (áo thun không sọc) |
 
-## Tay (chỉ hiện khi có `pose`)
+## Tay
+
+Chỉ hiện khi có `pose`.
 
 | Nhóm | `pose` |
 | --- | --- |
-| Cầm đồ | `lantern` đèn bão · `torch` đuốc · `staff` gậy · `hold` ôm hộp (+ `holdC`) · `flashlight` đèn pin cầm tay (ep11) |
-| Giao tiếp | `point` chỉ · `wave` vẫy chào · `beckon` vẫy gọi · `stop` đưa tay chặn · `knock` gõ cửa |
-| Cảm xúc | `think` chống cằm · `scratch` gãi đầu · `facepalm` úp mặt · `coverEyes` che mắt · `mouth` che miệng · `chest` ôm ngực · `clap` vỗ tay · `pray` chắp tay · `shrug` nhún vai · `cheer` ăn mừng · `hips` chống nạnh |
+| Cầm đồ | `lantern` · `torch` · `staff` · `flashlight` · `hold` (+ `holdC`) · `magnifier` kính lúp · `tweezers` kẹp gắp · `money` · `knife` |
+| Giao tiếp | `point` · `wave` · `beckon` · `stop` · `knock` |
+| Cảm xúc | `think` · `scratch` · `facepalm` · `coverEyes` · `mouth` · `chest` · `clap` · `pray` · `shrug` · `cheer` · `hips` |
 
-Gợi ý ghép biểu cảm: `coverEyes`/`mouth`/`chest` + `scared`; `facepalm` + `tired`; `scratch` + `sad`; `think` + `tired`; `hips`/`stop` + `angry`; `cheer`/`clap`/`wave` + `happy`; `pray` + `closed`.
+Ghép hợp: `coverEyes`/`mouth`/`chest` + `scared`; `facepalm` + `tired`; `think` + `suspicious`; `hips`/`stop` + `angry`; `cheer`/`clap`/`wave` + `happy`; `magnifier` + `surprised`; `tweezers` + `disgust`.
 
-## Chuyển động & khác
+## Nói
+
+| Cách | Khi nào dùng |
+| --- | --- |
+| `mouth: FLAT.mouthAt(track, t)` | có file giọng đọc: `track` tạo bằng `scripts/lipsync.py`. Khớp tiếng nhất |
+| `talk: true` | chưa có giọng: miệng tự chạy |
+| `voice: 'M'` + `FLAT.speaker = 'M'` | nhiều vai: đặt `FLAT.speaker` theo người đang nói (hoặc `{ voice: 'M', mouth: 'wide' }`), vai khác ngậm miệng |
+
+Khẩu hình: `rest` · `small` · `mid` · `wide` · `round` · `teeth`. Nói được ở mọi biểu cảm; khoé miệng vẫn cong theo cảm xúc.
+
+## Chuyển động
 
 | Khoá | Ý nghĩa |
 | --- | --- |
-| `t` | thời gian (giây) — khoá theo 24 khung/giây |
-| `walk` / `shiver` | đi bộ nhún 2 nhịp / run 5 khoá |
-| `tilt` | xoay đầu quanh trục cổ (độ); gật đầu dùng `FLAT.MOTION.nod(t).tilt` |
-| `flip` | quay mặt sang trái |
-| `ghost` | ma: màu nhợt xanh, không quần, lơ lửng, không tay (+ `opacity`) |
-| `seed` | số riêng cho mỗi vai |
+| `t` | giây, khoá theo khung: `Math.floor(sec * 24) / 24` |
+| `FLAT.act([{ at: 0, expr: 'normal' }, { at: 2.1, expr: 'surprised', pose: 'point' }], t)` | đổi biểu cảm / động tác có lấy đà và bung (5 khung). Trộn kết quả vào khai báo |
+| `alive: true` | thở nhẹ, thỉnh thoảng liếc mắt khi đứng yên |
+| `walk` / `shiver` | đi bộ / run |
+| `tilt` | xoay đầu (độ); tay đặt trên mặt nghiêng theo. Gật: `FLAT.MOTION.nod(t).tilt` |
+| `look` / `blink` | lệch con ngươi (px) / ép nhắm hoặc mở |
+| `flip` / `ghost` (+ `opacity`) | quay trái / ma lơ lửng |
+| `seed` | số riêng cho mỗi vai, để không chớp mắt cùng lúc |
 
-## Hằng số `FLAT`
+`FLAT.headY(khaiBáo)` = tâm đầu so với chân (đổi theo `build`); `FLAT.D` = 200; `FLAT.LW` = 9.
 
-`FLAT.D` = 200 · `FLAT.LW` = 9 · `FLAT.HEAD_Y` = -308 (tâm đầu so với chân) · `FLAT.MOTION` · `FLAT.hairKinds` · `FLAT.hand(x, y, skin, rot, flip, scale)` vẽ riêng một bàn tay.
+## Côn trùng (`flatBug`)
+
+`flatBug(x, yMặtĐất, scale, { kind, … })`, đầu hướng phải, `flip: true` quay trái.
+
+| Khoá | Giá trị |
+| --- | --- |
+| `kind` | `scorpion` bọ cạp · `bee` ong · `wasp` ong vò vẽ · `ant` kiến · `roach` gián · `fly` ruồi · `ladybug` bọ rùa · `spider` nhện · `mosquito` muỗi (+ `full: true` bụng no) · `beetle` bọ hung · `caterpillar` sâu · `butterfly` bướm |
+| `expr` | `normal` · `happy` · `angry` · `scared` · `sad` · `sleepy` · `dead` nằm ngửa |
+| `walk` / `fly` / `talk` | bước chân / vỗ cánh / nói |
+| `queen` | đội vương miện |
+| `color` / `color2` | màu chính / phụ |
+| `look` · `tilt` · `seed` · `t` | như nhân vật |
