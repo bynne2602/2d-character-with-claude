@@ -29,8 +29,8 @@
 //    o.level : 2 = biểu cảm mạnh (thumbnail, cao trào)
 //    o.expr  : thêm suspicious | disgust | smug | cry
 //    o.build : child | stout | tall | slim | broad ; o.eyeSize (0.8–1.5) ; o.eyeGap (px, mặc định 60) ; o.blush
-//    o.hair  : thêm pigtails | sidePart | messy | spikyUp | undercut | curly | bob | wavy | braid | twinBuns ; o.hat : nonla | khanxep | cap | beanie | straw | safety (+ hatC) ; o.scarf : màu
-//    o.outfit: thêm tee | blouse | hoodie | suit | sweater | overalls | puffer | student | dress | aodai ; o.pose : thêm magnifier | tweezers | money | knife
+//    o.hair  : thêm pigtails | sidePart | messy | spikyUp | undercut | curly | bob | wavy | braid | twinBuns ; o.hat : nonla | khanxep | cap | beanie | straw | safety | shako | crown | wizard | chef | police | pirate | knight | grad | tophat | santa | catears | bunnyears | horns | headphones | dome (+ hatC) ; o.cape : màu áo choàng ; o.scarf : màu
+//    o.outfit: thêm tee | blouse | hoodie | suit | sweater | overalls | puffer | student | dress | aodai | fur | armor | robe | uniform | space ; o.pose : thêm magnifier | tweezers | money | knife
 //    o.fine  : true = nét tinh: mắt có tròng + đốm sáng, mũi, lông mày, vệt sáng tóc, mảng tối phẳng, nếp áo
 //    o.eyes  : dot | big | lash | narrow (+ eyeC) ; o.nose : none | dot | round | long ; o.brows : none | thin | thick
 //    o.face  : round | oval | pointed | square | chubby
@@ -278,9 +278,25 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
       case 'straw': return shape('M-74 -58 Q-72 -140 0 -140 Q72 -140 74 -58Z', c || '#e6c878') + shape('M-76 -56 Q0 -36 76 -56 L75 -80 Q0 -60 -75 -80Z', '#b0573a', 6) + shape('M-150 -44 Q0 -84 150 -44 Q132 -18 0 -30 Q-132 -18 -150 -44Z', c || '#e6c878');
       case 'safety': return shape('M-106 -34 C-106 -106 -54 -136 0 -136 C54 -136 106 -106 106 -34Z', c || '#f2c230') + shape('M-16 -138 H16 V-36 H-16Z', shade(c || '#f2c230', .25), 6) + shape('M-122 -40 Q0 -56 134 -36 Q132 -20 118 -20 Q0 -38 -120 -22Z', shade(c || '#f2c230', -.12));
       case 'cap': return shape('M-104 -28 C-106 -98 -56 -124 0 -124 C56 -124 100 -98 102 -34 Q0 -58 -104 -28Z', c || '#d8503f') + shape('M40 -48 Q108 -58 158 -26 Q150 -10 102 -20 Q70 -34 38 -30Z', shade(c || '#d8503f', -.2)) + ell(0, -124, 9, 6, shade(c || '#d8503f', -.2), 5);
+      case 'crown': { const k = c || '#f2c230'; return shape('M-84 -62 L-98 -148 L-52 -108 L0 -166 L52 -108 L98 -148 L84 -62 Q0 -84 -84 -62Z', k) + shape('M-87 -46 Q0 -72 87 -46 L85 -72 Q0 -96 -85 -72Z', shade(k, -.16), 7) + [-98, 0, 98].map((x, i) => ell(x, i === 1 ? -170 : -152, 9, 9, shade(k, .35), 5.5)).join('') + shape('M0 -90 l11 13 l-11 13 l-11 -13z', '#d8402f', 5) + ell(-48, -74, 6, 6, '#4aa3e0', 4.5) + ell(48, -74, 6, 6, '#4aa3e0', 4.5); }
+      case 'wizard': { const k = c || '#4a3f8a'; return shape('M-78 -58 C-52 -120 -34 -180 6 -226 Q40 -238 66 -206 Q36 -212 34 -190 C48 -140 64 -100 80 -58Z', k) + shape('M-80 -56 Q0 -34 82 -56 L74 -84 Q0 -64 -69 -84Z', shade(k, -.35), 6) + shape('M-152 -40 Q0 -86 154 -40 Q132 -14 0 -30 Q-132 -14 -152 -40Z', k) + shape('M-14 -76 h30 v26 h-30z', '#f2c230', 5.5); }
+      case 'chef': { const k = c || '#ffffff'; return shape('M-76 -66 C-132 -84 -122 -160 -66 -154 C-56 -204 52 -206 64 -156 C120 -162 132 -86 78 -66Z', k) + line('M-34 -92 Q-40 -116 -34 -134 M4 -96 V-146 M42 -92 Q48 -116 42 -134', 4.5, shade(k, -.22)) + shape('M-86 -40 Q0 -66 88 -40 L82 -84 Q0 -106 -80 -84Z', k); }
+      case 'police': { const k = c || '#2b3a63'; return shape('M-96 -52 L-118 -112 Q-60 -146 0 -146 Q62 -146 120 -112 L98 -52 Q0 -78 -96 -52Z', k) + shape('M-98 -36 Q0 -64 100 -36 L102 -62 Q0 -90 -100 -62Z', shade(k, -.3), 7) + shape('M-52 -40 Q30 -62 112 -34 Q104 -10 60 -16 Q0 -28 -48 -20Z', '#1c1c24', 7) + shape('M16 -134 l8 13 l15 2 l-11 11 l3 16 l-15 -8 l-15 8 l3 -16 l-11 -11 l15 -2z', '#f2c230', 5); }
+      case 'pirate': { const k = c || '#26262e'; return shape('M-146 -44 Q-128 -112 -58 -118 Q0 -178 58 -118 Q130 -112 148 -44 Q0 -84 -146 -44Z', k) + line('M-126 -62 Q0 -98 128 -62', 5, '#f2c230') + ell(4, -122, 17, 15, '#f7f3e6', 5) + shape('M-6 -110 h20 v12 h-20z', '#f7f3e6', 5) + ell(-2, -122, 3.5, 4, INK) + ell(11, -122, 3.5, 4, INK); }
+      case 'knight': { const k = c || '#aab4c0'; return shape('M-8 -128 Q-70 -196 -128 -150 Q-86 -152 -74 -112Z', '#d8402f', 7) + shape('M-110 40 C-122 -90 -60 -132 0 -132 C62 -132 118 -90 112 40 L88 48 Q92 -30 60 -44 Q16 -54 -28 -44 Q-58 -30 -52 44Z', k) + line('M4 -128 V-52', 7, shade(k, -.28)) + [-82, 98].map(x => ell(x, 8, 5, 5, shade(k, .4), 4)).join('') + line('M-84 -58 Q-74 -88 -48 -102', 7, shade(k, .45)); }
+      case 'grad': { const k = c || '#2a2f45'; return shape('M-86 -40 Q0 -66 88 -40 L84 -96 H-82Z', k) + shape('M-146 -104 L2 -152 L150 -104 L2 -58Z', shade(k, .1)) + line('M2 -104 L112 -92 V-44', 6, '#f2c230') + shape('M104 -48 h16 l5 32 h-26z', '#f2c230', 5); }
+      case 'tophat': { const k = c || '#26262e'; return shape('M-72 -62 L-80 -196 Q0 -212 80 -196 L72 -62Z', k) + shape('M-73 -56 Q0 -38 73 -56 L75 -88 Q0 -70 -75 -88Z', '#b5392f', 6) + shape('M-124 -52 Q0 -84 126 -52 Q112 -28 0 -38 Q-112 -28 -124 -52Z', k); }
+      case 'santa': { const k = c || '#d8402f'; return shape('M-98 -48 C-92 -130 -20 -176 60 -148 Q118 -128 134 -66 Q100 -98 78 -90 L96 -48Z', k) + ell(134, -56, 20, 20, '#ffffff', 7) + shape('M-104 -28 Q-124 -48 -104 -66 Q0 -98 102 -66 Q122 -46 102 -28 Q0 -58 -104 -28Z', '#ffffff'); }
+      case 'catears': { const k = c || pick(o); return shape('M-92 -48 L-88 -158 L-22 -100Z', k) + shape('M92 -48 L88 -158 L22 -100Z', k) + shape('M-78 -80 L-76 -130 L-44 -102Z', '#f4a9b4', 5) + shape('M78 -80 L76 -130 L44 -102Z', '#f4a9b4', 5); }
+      case 'bunnyears': { const k = c || '#f7f3ee'; return shape('M-66 -82 C-104 -150 -92 -232 -58 -232 C-22 -232 -14 -150 -22 -96Z', k) + shape('M66 -82 C104 -150 92 -232 58 -232 C22 -232 14 -150 22 -96Z', k) + shape('M-55 -104 C-74 -160 -70 -206 -57 -206 C-40 -206 -36 -150 -38 -108Z', '#f4a9b4', 5) + shape('M55 -104 C74 -160 70 -206 57 -206 C40 -206 36 -150 38 -108Z', '#f4a9b4', 5); }
+      case 'horns': { const k = c || '#e8dcc0'; return shape('M-84 -54 C-128 -84 -126 -138 -98 -166 C-98 -128 -82 -110 -46 -92Z', k) + shape('M84 -54 C128 -84 126 -138 98 -166 C98 -128 82 -110 46 -92Z', k) + line('M-108 -104 l20 -4 M-100 -84 l22 -8 M108 -104 l-20 -4 M100 -84 l-22 -8', 5, shade(k, -.3)); }
+      case 'headphones': { const k = c || '#e8503f'; return line('M-104 8 C-116 -154 116 -154 104 8', 22) + line('M-104 8 C-116 -154 116 -154 104 8', 9, k) + shape('M-124 -20 h22 q12 0 12 12 v40 q0 12 -12 12 h-22 q-10 0 -10 -12 v-40 q0 -12 10 -12z', k, 7.5) + shape('M100 -20 h14 q10 0 10 12 v40 q0 12 -10 12 h-14 q-8 0 -8 -12 v-40 q0 -12 8 -12z', k, 7.5); }
+      case 'dome': return `<circle cx="0" cy="-2" r="136" fill="${c || '#cfe8ff'}" fill-opacity=".22" stroke="${INK}" stroke-width="${LW}"/>` + line('M-108 -34 Q-96 -84 -54 -108 M-38 -116 l10 -4', 9, '#ffffff') + ell(-134, 4, 13, 24, '#c9d0d8', 7) + ell(134, 4, 13, 24, '#c9d0d8', 7);
       default: return '';
     }
   }
+  const OPEN = ['crown', 'catears', 'bunnyears', 'horns', 'headphones', 'dome'];   // không che tóc
+  const pick = (o) => o.hairC || '#2a1c16';   // tai thú mặc định theo màu tóc
 
   // khuôn mặt: nửa trên luôn là nửa vòng tròn (để mọi kiểu tóc vừa khít), chỉ đổi hàm và má
   const JAW = {
@@ -312,16 +328,17 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
   const BUILD = { normal: [1, 1], child: [.88, .66], stout: [1.32, .96], tall: [.94, 1.3], slim: [.82, 1.06], broad: [1.12, 1.08] };
   const ALINE = 'M-42 -222 C-56 -222 -60 -210 -61 -192 C-62 -150 -76 -100 -94 -30 C-98 -12 -90 0 -70 3 C-48 6 -24 5 -10 2 C-2 0 6 0 14 1 C32 4 56 5 74 3 C92 0 98 -12 94 -30 C76 -100 62 -150 61 -192 C60 -210 56 -222 42 -222Z';   // váy xoè
   const VEE = 'M-56 -222 C-76 -222 -86 -208 -84 -188 C-82 -140 -74 -90 -72 -44 C-72 -18 -66 -1 -48 3 C-36 5 -22 5 -10 2 C-2 0 6 0 14 1 C28 3 40 4 50 3 C64 1 72 -18 72 -44 C74 -90 82 -140 84 -188 C86 -208 76 -222 56 -222Z';      // vai rộng
-  const cutOf = (o) => o.outfit === 'dress' ? ALINE : o.build === 'broad' ? VEE : BODY;
+  const cutOf = (o) => o.outfit === 'dress' || o.outfit === 'robe' ? ALINE : o.build === 'broad' ? VEE : BODY;
   const buildOf = (o) => BUILD[o.build] || BUILD.normal;
   const scalePath = (d, kx, ky) => { let i = 0; return d.replace(/-?\d+(\.\d+)?/g, (v) => n(v * (i++ % 2 ? ky : kx))); };
   const band = (y, h, sag = 5) => `M-95 ${y} Q0 ${y + sag} 95 ${y} V${y + h} Q0 ${y + h + sag} -95 ${y + h}Z`;
   function body(o, pal) {
     const cid = uid('fb'), det = o.details || [], bx = 8, ao = o.outfit === 'ao', tee = o.outfit === 'tee', blouse = o.outfit === 'blouse', [kx, ky] = buildOf(o), B = kx === 1 && ky === 1 ? cutOf(o) : scalePath(cutOf(o), kx, ky), fit = o.outfit, dk = shade(pal.shirt, -.2), lt = shade(pal.shirt, .3);
     const trim = o.trim || shade(pal.shirt, -.24), sash = o.sash || (ao ? shade(pal.shirt, -.42) : null);
-    let s = `<clipPath id="${cid}"><path d="${B}"/></clipPath><path d="${B}" fill="${pal.shirt}"/><g clip-path="url(#${cid})">` + (kx === 1 && ky === 1 ? '<g>' : `<g transform="scale(${kx} ${ky})">`);
+    let s = o.cape ? shape(scalePath('M-52 -216 C-104 -160 -126 -70 -136 -4 Q-106 -14 -88 0 Q-60 -12 -34 2 L40 2 Q66 -12 90 0 Q110 -14 138 -4 C126 -70 104 -160 56 -216Z', kx, ky), o.cape) + line(scalePath('M-98 -120 Q-108 -60 -110 -18 M100 -120 Q110 -60 112 -18', kx, ky), 5, shade(o.cape, -.3)) : '';   // áo choàng nằm sau thân
+    s += `<clipPath id="${cid}"><path d="${B}"/></clipPath><path d="${B}" fill="${pal.shirt}"/><g clip-path="url(#${cid})">` + (kx === 1 && ky === 1 ? '<g>' : `<g transform="scale(${kx} ${ky})">`);
     // quần (dải tối thay chân) + viền gấu áo
-    if (!o.ghost && fit !== 'dress') s += `<rect x="-95" y="-38" width="190" height="60" fill="${pal.pants}"/>` + line('M-95 -38 H95', 6.5) + line('M-95 -49 H95', 5, shade(pal.shirt, .3));   // dải chân: mép trên thẳng
+    if (!o.ghost && fit !== 'dress' && fit !== 'robe') s += `<rect x="-95" y="-38" width="190" height="60" fill="${pal.pants}"/>` + line('M-95 -38 H95', 6.5) + line('M-95 -49 H95', 5, shade(pal.shirt, .3));   // dải chân: mép trên thẳng
     if (o.pattern) {   // hoạ tiết vải, nằm dưới mọi chi tiết may
       const pc = o.patternC || lt, bot = o.ghost ? 6 : -49; let q = '';
       if (o.pattern === 'stripes') for (let y = -212; y < bot; y += 28) q += `<path d="${band(y, 11)}" fill="${pc}"/>`;
@@ -373,6 +390,24 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
         + line('M-62 -118 l-5 9 M-30 -178 l-5 9 M24 -100 l-5 9 M58 -118 l-5 9 M-20 -70 l-5 9', 4, dk2);
       if (det.includes('bone')) s += line('M-40 -216 Q8 -150 56 -216', 4.5) + [[-26,-196,20],[-8,-184,10],[10,-180,0],[28,-184,-10],[44,-196,-20]].map(([x,y,r]) => grp(shape('M-5 0 H5 L1 20Z', '#fbf3dd', 4), `translate(${x} ${y}) rotate(${r})`)).join('');
       if (det.includes('sash2')) s += shape(band(-92, 14), dk2, 5.5);
+    } else if (fit === 'armor') {   // giáp: tấm ngực, vai, đai, vảy giáp dưới
+      s += shape('M-100 -112 H100 V-40 H-100Z', dk, 6) + [-92, -66].map((y, r) => line([-72, -48, -24, 0, 24, 48, 72].map(x => `M${x - 12 + r * 12} ${y} q12 18 24 0`).join(' '), 5)).join('')
+        + shape(`M-58 -232 Q-70 -150 -52 -118 Q${bx} -88 ${bx + 60} -118 Q${bx + 74} -150 ${bx + 62} -232Z`, pal.shirt, 7) + line(`M${bx} -186 V-104`, 5.5, dk) + line('M-44 -192 Q-48 -160 -40 -138', 7, shade(pal.shirt, .5))
+        + shape(`M-34 -234 Q${bx} -178 ${bx + 40} -234Z`, pal.inner, 6) + shape('M-100 -214 Q-60 -222 -46 -184 Q-60 -160 -100 -160Z', lt, 6.5) + shape('M100 -214 Q70 -222 60 -184 Q72 -160 100 -160Z', lt, 6.5)
+        + shape(band(-118, 16), o.trim || '#7a4a26', 6) + shape(`M${bx - 13} -122 h26 v24 h-26z`, '#f2c230', 5.5);
+    } else if (fit === 'robe') {    // áo thụng dài: vạt chéo, đai rộng, gấu viền
+      const tr = o.trim || '#f2c230';
+      s += shape(`M-26 -230 L${bx + 40} -230 L${bx + 8} -164Z`, pal.inner, 6) + line(`M${bx + 44} -230 L${bx + 6} -160 M-36 -230 L${bx + 34} -128`, 23) + line(`M${bx + 44} -230 L${bx + 6} -160 M-36 -230 L${bx + 34} -128`, 12, tr)
+        + line(`M${bx + 24} -106 Q${bx + 34} -60 ${bx + 36} -10 M-34 -100 Q-46 -56 -52 -16`, 5, dk) + `<path d="M-130 -26 Q0 -14 130 -26 V8 H-130Z" fill="${tr}"/>` + line('M-130 -26 Q0 -14 130 -26', 5.5) + (sash ? '' : shape(band(-134, 26), dk, 6) + shape(`M${bx - 10} -136 h22 v32 h-22z`, tr, 5));
+    } else if (fit === 'uniform') { // sắc phục: cổ bẻ, cà vạt, cầu vai, phù hiệu, thắt lưng
+      const tr = o.trim || '#26304a';
+      s += line(`M${bx} -180 V-60`, 5.5) + shape(`M${bx - 8} -204 h16 l-4 14 l8 48 l-12 16 l-12 -16 l8 -48z`, tr, 5) + shape(`M-42 -232 L${bx} -196 L-22 -170 L-54 -206Z`, lt, 6) + shape(`M${bx + 50} -232 L${bx} -196 L${bx + 30} -170 L${bx + 60} -206Z`, lt, 6)
+        + line('M-52 -152 h30 v26 h-30z', 5) + line(`M-52 -144 h30`, 5) + shape(`M${bx + 34} -156 l6 10 l12 2 l-9 9 l2 12 l-11 -6 l-11 6 l2 -12 l-9 -9 l12 -2z`, '#f2c230', 4.5)
+        + shape('M-80 -212 l28 -8 l4 14 l-34 10z', tr, 5) + shape('M84 -212 l-24 -8 l-4 14 l30 10z', tr, 5) + shape(band(-70, 18), '#26262e', 6) + shape(`M${bx - 13} -71 h26 v20 h-26z`, '#f2c230', 5);
+    } else if (fit === 'space') {   // đồ du hành: vòng cổ, bảng nút, ống thở
+      s += shape(`M-66 -236 V-206 Q${bx} -180 ${bx + 66} -206 V-236Z`, '#c9d0d8', 7) + shape(`M${bx - 36} -160 h72 q8 0 8 8 v44 q0 8 -8 8 h-72 q-8 0 -8 -8 v-44 q0 -8 8 -8z`, '#dfe6ee', 6)
+        + ell(bx - 22, -142, 7, 7, '#d8402f', 4.5) + ell(bx, -142, 7, 7, '#f2c230', 4.5) + ell(bx + 22, -142, 7, 7, '#4fae5a', 4.5) + line(`M${bx - 26} -118 h52`, 7, '#4a5a78') + line('M-76 -196 Q-66 -150 -40 -132', 17) + line('M-76 -196 Q-66 -150 -40 -132', 7, '#9aa6b4')
+        + `<path d="${band(-84, 14)}" fill="${o.trim || '#e8743a'}"/>` + line('M-95 -84 Q0 -79 95 -84 M-95 -70 Q0 -65 95 -70', 5);
     } else if (blouse) {   // áo blouse phòng thí nghiệm: ve rộng, hai túi, lộ áo trong
       s += shape(`M-30 -228 L${bx} -118 L${bx + 38} -228Z`, o.trim || '#6fa8c9', 6) + shape(`M-50 -228 L-30 -228 L${bx} -118 L${bx - 14} -104 L-40 -176Z`, pal.shirt, 6) + shape(`M${bx + 58} -228 L${bx + 38} -228 L${bx} -118 L${bx + 14} -104 L${bx + 46} -176Z`, pal.shirt, 6)
         + line(`M${bx} -112 V-40 M-54 -84 h30 v24 h-30z M${bx + 28} -84 h30 v24 h-30z`, 5) + ell(bx + 12, -92, 4, 4, INK) + ell(bx + 12, -66, 4, 4, INK);
@@ -389,9 +424,10 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
       + ell(bx + 1, -88, 9, 10, sash, 5);
     if (det.includes('apron')) s += shape('M-48 -158 H58 V-46 H-48Z', '#9a8a66', 6) + line('M-48 -158 L-32 -228 M58 -158 L42 -228', 6);
     if (det.includes('strap')) s += line('M-50 -214 L52 -44', 22) + line('M-50 -214 L52 -44', 11, '#6a5232');
-    if (o.fine) s += `<path d="M-130 -240 H-46 Q-34 -130 -54 14 H-130Z" fill="${INK}" opacity=".13"/><path d="M-70 -226 Q8 -186 84 -226 V-206 Q8 -166 -70 -206Z" fill="${INK}" opacity=".16"/>` + (['puffer', 'sweater', 'dress', 'blouse', 'hoodie', 'aodai', 'overalls'].includes(fit) ? '' : line('M-58 -74 q12 10 24 9 M62 -80 q-11 10 -22 10' + (det.includes('pocket') ? '' : ' M58 -166 q-8 12 -6 24'), 4, shade(pal.shirt, -.34)));   // mảng tối phẳng + nếp vải
+    if (o.fine) s += `<path d="M-130 -240 H-46 Q-34 -130 -54 14 H-130Z" fill="${INK}" opacity=".13"/><path d="M-70 -226 Q8 -186 84 -226 V-206 Q8 -166 -70 -206Z" fill="${INK}" opacity=".16"/>` + (['puffer', 'sweater', 'dress', 'blouse', 'hoodie', 'aodai', 'overalls', 'armor', 'robe', 'uniform', 'space'].includes(fit) ? '' : line('M-58 -74 q12 10 24 9 M62 -80 q-11 10 -22 10' + (det.includes('pocket') ? '' : ' M58 -166 q-8 12 -6 24'), 4, shade(pal.shirt, -.34)));   // mảng tối phẳng + nếp vải
     s += '</g></g>' + line(B);
     if (det.includes('collar')) s += grp(shape('M-86 -206 q-8 -20 14 -22 q6 -18 26 -10 q14 -12 30 0 q16 -10 30 0 q16 -10 30 2 q22 -4 22 14 q18 8 4 24 q2 18 -20 14 q-8 16 -28 6 q-14 14 -32 2 q-16 14 -32 0 q-18 10 -28 -6 q-22 2 -16 -24z', o.furC || '#f1e4cc', 6.5), `translate(0 ${n(220 * (1 - ky))})`);
+    if (o.cape) s += grp(shape(`M-66 -214 Q0 -186 74 -214 L68 -192 Q0 -164 -62 -192Z`, o.cape, 6.5) + ell(bx, -186, 11, 11, '#f2c230', 5.5), `translate(0 ${n(220 * (1 - ky))})`);
     if (o.scarf) s += grp(shape(`M${bx + 14} -196 L${bx + 40} -200 L${bx + 48} -132 L${bx + 22} -128Z`, shade(o.scarf, -.14), 7) + shape('M-70 -222 Q0 -196 76 -222 Q88 -198 72 -186 Q0 -164 -66 -186 Q-82 -200 -70 -222Z', o.scarf, 7), `translate(0 ${n(220 * (1 - ky))})`);
     return s;
   }
@@ -508,11 +544,11 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
 
   // ---------------------------------------------------------------- soát khai báo
   const OPTS = {
-    outfit: ['shirt', 'ao', 'tee', 'blouse', 'hoodie', 'suit', 'sweater', 'overalls', 'puffer', 'student', 'dress', 'aodai', 'fur'], hat: ['nonla', 'khanxep', 'cap', 'beanie', 'straw', 'safety', 'shako'],
+    outfit: ['shirt', 'ao', 'tee', 'blouse', 'hoodie', 'suit', 'sweater', 'overalls', 'puffer', 'student', 'dress', 'aodai', 'fur', 'armor', 'robe', 'uniform', 'space'], hat: ['nonla', 'khanxep', 'cap', 'beanie', 'straw', 'safety', 'shako', 'crown', 'wizard', 'chef', 'police', 'pirate', 'knight', 'grad', 'tophat', 'santa', 'catears', 'bunnyears', 'horns', 'headphones', 'dome'],
     eyes: ['dot', 'big', 'lash', 'narrow'], nose: ['none', 'dot', 'round', 'long'], brows: ['none', 'thin', 'thick'], face: ['round'].concat(Object.keys(JAW)), pattern: ['stripes', 'plaid', 'dots', 'flowers'], build: Object.keys(BUILD), beard: ['goatee', 'long'], mouth: MOUTHS, pose: POSES,
     marks: ['freckles', 'bandaid', 'stubble', 'wrinkles', 'mole', 'scar', 'glasses', 'squareGlasses', 'sunglasses', 'earring', 'browsWhite'], details: ['patch', 'pocket', 'buttons', 'apron', 'strap', 'thocam', 'plain', 'bone', 'collar', 'sash2'],
   };
-  const COLORS = ['hairC', 'skin', 'shirt', 'pants', 'sash', 'trim', 'headband', 'scarf', 'hatC', 'beardC', 'mustacheC', 'holdC', 'eyeC', 'patternC'];
+  const COLORS = ['hairC', 'skin', 'shirt', 'pants', 'sash', 'trim', 'headband', 'scarf', 'cape', 'hatC', 'beardC', 'mustacheC', 'holdC', 'eyeC', 'patternC'];
   const KEYS = COLORS.concat(['furC'], Object.keys(OPTS), ['hair', 'expr', 'mustache', 'look', 'blink', 'talk', 'voice', 'level', 'fine', 'eyeSize', 'eyeGap', 'blush', 'alive', 'walk', 'shiver', 'tilt', 'flip', 'ghost', 'opacity', 'seed', 't', 'thocam', 'squash', 'handK', 'peg', 'mat', 'matOv']);
   const HEX = /^#[0-9a-f]{6}$/i;
   const dist = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return d[a.length][b.length]; };
@@ -546,7 +582,7 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
     };
     const kind = HAIR[o.hair] ? o.hair : (HAIR_ALIAS[o.hair] || (o.hair ? 'short' : 'none'));
     const hs = HAIR[kind](pal.hair, o);
-    if (o.hat) hs.top = '';   // đội mũ thì bỏ búi / chỏm trên đỉnh
+    if (o.hat && !OPEN.includes(o.hat)) hs.top = '';   // đội mũ thì bỏ búi / chỏm trên đỉnh
     if (o.fine && hs.front) {   // bóng tóc đổ lên trán: chính hình tóc, dịch xuống, tô phẳng
       const sk = shade(pal.skin, -.13);
       hs.shadow = grp(HAIR[kind](sk, o).front.split(INK).join(sk), 'translate(3 10)');

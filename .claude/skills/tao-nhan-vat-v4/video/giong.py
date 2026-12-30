@@ -5,8 +5,21 @@ from pathlib import Path
 import numpy as np
 
 
+NOI = r'^\[(\w+)\]\s*'
+
+
+def nguoi_noi(da):
+    """{'01': [None, 'NA', ...]}: mã nhân vật nói từng đoạn, None là người dẫn chuyện."""
+    R = {}
+    for d in (da / 'kb.txt').read_text(encoding='utf-8-sig').splitlines():
+        d = d.strip()
+        if d.startswith('#'): m = R.setdefault(d[1:], [])
+        elif d: q = re.match(NOI, d); m.append(q[1] if q else None)
+    return R
+
+
 def kich_ban(da):
-    """kb.txt: mỗi mục bắt đầu bằng dòng #01, #02...; mỗi dòng là một đoạn."""
+    """kb.txt: mỗi mục bắt đầu bằng dòng #01, #02...; mỗi dòng là một đoạn. [MÃ] đầu dòng: nhân vật nói câu đó (không đọc lên)."""
     S = []
     for i, dong in enumerate((da / 'kb.txt').read_text(encoding='utf-8-sig').splitlines(), 1):
         dong = dong.strip()
@@ -19,7 +32,7 @@ def kich_ban(da):
         elif not S:
             sys.exit('kb.txt phải bắt đầu bằng dòng #01')
         else:
-            S[-1][1].append(dong)
+            S[-1][1].append(re.sub(NOI, '', dong))
     if not S or not all(p for _, p in S) or len({i for i, _ in S}) < len(S):
         sys.exit('kb.txt: trống, có mục chưa có lời, hoặc trùng số mục')
     return S
@@ -48,12 +61,12 @@ def goi(url, body=None):
         return {'error_message': str(e)[:200]}
 
 
-def vbee(vo, sid, tx):
+def vbee(vo, sid, tx, giong=None):
     f = vo / f'{sid}.mp3'
-    thieu = [k for k in ('VBEE_TOKEN', 'VBEE_APP_ID', 'VBEE_VOICE_ID') if not os.environ.get(k)]
+    thieu = [k for k in ('VBEE_TOKEN', 'VBEE_APP_ID', *(() if giong else ('VBEE_VOICE_ID',))) if not os.environ.get(k)]
     if thieu:
         sys.exit('Thiếu biến môi trường ' + ', '.join(thieu) + '. Không dùng Vbee thì tự bỏ file giọng vào vo/ rồi chạy: dung.py moc')
-    d = goi('https://vbee.vn/api/v1/tts', {'app_id': os.environ['VBEE_APP_ID'], 'response_type': 'indirect', 'callback_url': 'https://example.com/', 'input_text': tx, 'voice_code': os.environ['VBEE_VOICE_ID'], 'audio_type': 'mp3', 'bitrate': 128, 'speed_rate': '1.0'})
+    d = goi('https://vbee.vn/api/v1/tts', {'app_id': os.environ['VBEE_APP_ID'], 'response_type': 'indirect', 'callback_url': 'https://example.com/', 'input_text': tx, 'voice_code': giong or os.environ['VBEE_VOICE_ID'], 'audio_type': 'mp3', 'bitrate': 128, 'speed_rate': '1.0'})
     q = (d.get('result') or {}).get('request_id')
     if not q:
         sys.exit(f'{sid}: Vbee báo lỗi: ' + str(d.get('error_message') or d)[:300])

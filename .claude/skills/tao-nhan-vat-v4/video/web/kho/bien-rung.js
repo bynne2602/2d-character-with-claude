@@ -24,7 +24,7 @@ function hill(t,o={}){const tod=o.tod||'day';sky(tod,t);if(o.mount!==0){G(MOUNT(
  if(o.trees!==0){G(TREE,70,440,1.15);G(TREE,1215,436,1.25)}
  if(o.huts!==0){G(LEAN('#4aa3e0'),330,470,.95);G(LEAN('#ff9a4a'),960,466,.95,0,-1)}}
 function forest(t,o={}){const s=o.sx||0;full(lg('#8fdc9a','#d8f4c8',0,500));for(let i=0;i<9;i++)G(TREE,((i*190-s*.35)%1710+1710)%1710-200,430,1.5,0,1,1,.55);D(p('M-60 430H1400V800H-60z','#9bd66e',6));for(let i=0;i<7;i++)G(i%2?TREE:BUSH,((i*250-s*.8)%1750+1750)%1750-220,472,i%2?1.9:1);D(p('M-60 520Q400 500 1400 520V800H-60z','#d9b878',6));for(let i=0;i<8;i++)D(g(e_(0,0,26,5,'#b8945a',0),fl(((i*200-s*1.2)%1600+1600)%1600-150),570+(i%3)*40))}
-function rays(c1,c2,t,cx=640,cy=330){full(c1);X.save();X.translate(cx,cy);X.rotate(t*.05);X.fillStyle=c2;for(let i=0;i<14;i++){X.rotate(PI*2/14);X.beginPath();X.moveTo(0,0);X.lineTo(1100,-120);X.lineTo(1100,120);X.fill()}X.restore()}
+function rays(c1,c2,t,cx=W/2,cy=H/2-30){full(c1);X.save();X.translate(cx,cy);X.rotate(t*.05);X.fillStyle=c2;for(let i=0;i<14;i++){X.rotate(PI*2/14);X.beginPath();X.moveTo(0,0);X.lineTo(1100,-120);X.lineTo(1100,120);X.fill()}X.restore()}
 function split(t,u=1){X.save();X.beginPath();X.rect(0,0,640,H);X.clip();rays('#ffb66a','#ffc07c',t,320,420);X.restore();X.save();X.beginPath();X.rect(640,0,640,H);X.clip();rays('#7cc4d4','#8ccede',-t,960,420);X.restore();D(l('M640 -10V730',14)+l('M640 -10V730',6,'#fff'))}
 function island(t,o={}){full(lg('#2f9be0','#4fc0ea',0,720));for(let i=0;i<40;i++)on(((i*197+t*12)%1500)-100,(i*83)%760,1.2,0,()=>D(l('M0 0q9 -9 18 0t18 0',5,'#fff',.6)));const w=6*sin(t*1.5);
  D(e_(640,380,fl(520+w),fl(250+w),'#bfe9f5',0,.8)+p('M150 390Q130 250 330 190Q520 120 760 150Q1010 150 1110 280Q1180 400 1050 510Q900 620 640 600Q420 610 280 560Q160 510 150 390z','#f6d98f',8)+p('M330 360Q340 250 520 220Q760 180 930 230Q1070 300 1030 420Q980 530 760 530Q560 540 440 500Q330 450 330 360z','#7ccb5c',7));
@@ -41,7 +41,7 @@ function bar(x,y,w,h,v,c,lab,val,o={}){D(r_(x,y-h,w,h,'#fff',6,10));X.save();X.b
 function battery(x,y,s,v,t){on(x,y,s,0,()=>{D(r_(-70,-190,140,190,'#fff',9,16)+r_(-28,-212,56,22,'#dfe5ea',8,6));const c=v>.6?'#3fcf5a':v>.3?'#ffb02e':'#ff3b30';X.fillStyle=c;X.beginPath();X.roundRect(-58,-12-166*v,116,166*v,8);X.fill()})}
 function red(x,y,r,t,i=0){const on_=(fl(t*3+i)%2);D(c_(x,y,r,on_?'#ff5a4a':'#c8241c',4));if(on_)glow(x,y,r*5,.7,'255,60,50')}
 const zzz=(x,y,s,t,o={})=>{for(let i=0;i<3;i++){const u=(t*.45+i/3)%1;T('Z',x+u*70*s*(o.d||1),y-u*110*s,(26+u*34)*s,'#fff',{a:1-u,r:12*sin(t*2+i)})}};
-function confetti(t,n=70){for(let i=0;i<n;i++){const u=(t*.25+rn(i))%1.05;on(rn(i+40)*1280+sin(t*2+i)*24,-30+u*780,1,t*160+i*40,()=>{X.fillStyle=['#ffd23f','#e8382f','#4aa3e0','#3fcf5a','#ff8acb'][i%5];X.fillRect(-9,-6,18,12)},1,abs(cos(t*3+i))+.15)}}
+function confetti(t,n=70){for(let i=0;i<n;i++){const u=(t*.25+rn(i))%1.05;on(rn(i+40)*W+sin(t*2+i)*24,-30+u*(H+60),1,t*160+i*40,()=>{X.fillStyle=['#ffd23f','#e8382f','#4aa3e0','#3fcf5a','#ff8acb'][i%5];X.fillRect(-9,-6,18,12)},1,abs(cos(t*3+i))+.15)}}
 function gdog(x,y,r,c='#ffd23f'){D(c_(x,y,r,c,7))}
 const tarpbed=(x,y,w)=>D(p(`M${x} ${y}h${w}l30 40h${-w-60}z`,'#4aa3e0',6));
 function sleeper(old,k,x,y,s,t,o={}){on(x,y,1,o.r??-90,()=>M(old,k,0,0,s,{expr:'closed',_sq:1+.02*sin(t*2.2+k),...o.o}))}

@@ -1,6 +1,6 @@
-"""Dựng video 2D "A vs B" từ kịch bản. Chạy trong thư mục dự án (hoặc thêm -d <thư mục>).
+"""Dựng video hoạt hình 2D từ kịch bản. Chạy trong thư mục dự án (hoặc thêm -d <thư mục>).
 
-  moi <thư mục>            tạo dự án mới, có sẵn video mẫu ngắn
+  moi <thư mục> [--mau TÊN]  tạo dự án mới từ video mẫu: ke-chuyen (mặc định), giai-thich, shorts (dọc 9:16), doi-dau
   kich-ban                 đếm ký tự, ước lượng thời lượng
   giong [01 02 | 02_3]     đọc bằng Vbee các mục chưa có tiếng (02_3: đọc lại riêng đoạn 3 của mục 02, đếm từ 0)
   moc [01 02]              dò mốc chữ cho file giọng tự bỏ vào vo/ (01.mp3, 02.wav...)
@@ -20,7 +20,9 @@ from pathlib import Path
 
 GOC = Path(__file__).resolve().parent
 sys.path.insert(0, str(GOC))
-CH = {'tieu_de': 'Tập mới', 'toc_do': 1.0, 'nghi': {}, 'nghi_doan': .22, 'nghi_muc': .75, 'bo_tieng': [], 'do_to_tieng': 1.0, 'do_to': -16, 'fps': 24, 'crf': 18}
+CH = {'tieu_de': 'Video mới', 'khung': '16:9', 'giong_vai': {}, 'toc_do': 1.0, 'nghi': {}, 'nghi_doan': .22, 'nghi_muc': .75, 'bo_tieng': [], 'do_to_tieng': 1.0, 'do_to': -16, 'fps': 24, 'crf': 18}
+
+KHUNG = {'16:9': (1280, 720), '9:16': (720, 1280), '1:1': (720, 720)}   # nhân 1,5 ra điểm ảnh: 1920x1080, 1080x1920, 1080x1080
 
 
 def cau_hinh(da):
@@ -28,6 +30,7 @@ def cau_hinh(da):
     c = json.loads(f.read_text(encoding='utf-8-sig')) if f.exists() else {}
     la = set(c) - set(CH)
     if la: sys.exit(f'cau-hinh.json có khoá lạ: {", ".join(la)}. Có: {", ".join(CH)}')
+    if c.get('khung', '16:9') not in KHUNG: sys.exit(f'cau-hinh.json: khung phải là một trong {", ".join(KHUNG)}')
     return {**CH, **c}
 
 
@@ -64,17 +67,21 @@ def luu(ten, url, da):
 def moi(a):
     d = Path(a.muc[0]) if a.muc else sys.exit('Thiếu tên thư mục: dung.py moi <thư mục>')
     if d.exists() and any(d.iterdir()): sys.exit(f'{d} đã có và không trống')
-    shutil.copytree(GOC / 'mau', d, dirs_exist_ok=True); shutil.copytree(GOC / 'web', d / 'web', dirs_exist_ok=True)
+    MAU = sorted(f.name for f in (GOC / 'mau').iterdir() if f.is_dir())
+    if a.mau not in MAU: sys.exit(f'Không có mẫu "{a.mau}". Có: {", ".join(MAU)}')
+    shutil.copytree(GOC / 'mau' / a.mau, d, dirs_exist_ok=True); shutil.copytree(GOC / 'web', d / 'web', dirs_exist_ok=True)
     e = GOC.parent / 'engine'
     for f in ('pegflat.js', 'flatbug.js'): shutil.copy(e / f, d / 'web' / f)
+    N = {v['id']: {**v['def'], 'voice': v['id']} for g in json.loads((GOC.parent / 'examples' / 'dan-nhan-vat.json').read_text(encoding='utf-8')) for v in g['vai'] if 'def' in v}
+    (d / 'web' / 'kho' / 'nhan-vat.js').write_text("// Nhân vật mẫu của skill: vẽ bằng C(NV.MINH, x, y, cỡ, t, {expr, pose})\nKhoHinh.them('nhan-vat','Nhân vật mẫu mọi thể loại (NV.MINH, NV.CONGCHUA...)',()=>({NV:{\n" + ',\n'.join(f'{k}:{json.dumps(v, ensure_ascii=False)}' for k, v in N.items()) + '\n}}));\n', encoding='utf-8')
     (d / 'vo').mkdir(exist_ok=True); khop(d); print(f'Đã tạo {d}. Hình được chép riêng cho dự án nên cập nhật skill không làm đổi video cũ.')
 
 
 def khop(da):
     import numpy as np
-    from giong import kich_ban, tim, doc_tieng, moc_nhap
+    from giong import kich_ban, nguoi_noi, tim, doc_tieng, moc_nhap
     c = cau_hinh(da); S = kich_ban(da); vo = da / 'vo'; SR = 44100; toc = c['toc_do']; out = [np.zeros(int(.4 * SR), np.float32)]
-    n = len(out[0]); text = ''; dau = []; cuoi = []; secs = []; nhap = []
+    n = len(out[0]); text = ''; dau = []; cuoi = []; secs = []; nhap = []; ai = []; vai = nguoi_noi(da); that = False
 
     def doan(ten, ps):
         f = tim(vo, ten)
@@ -92,17 +99,24 @@ def khop(da):
         return a, s, e, g, idx, cat
 
     for sid, ps in S:
-        goc = doan(sid, ps); secs.append(n / SR)
+        n0 = len(nhap); goc = doan(sid, ps); du = all(tim(vo, f'{sid}_{k}') for k in range(len(ps))); that |= bool(tim(vo, sid)) or du
+        if du: del nhap[n0:]
+        secs.append(n / SR)
         for k, tx in enumerate(ps):
             rieng = tim(vo, f'{sid}_{k}'); a, s, e, g, idx, cat = doan(f'{sid}_{k}', [tx]) if rieng else goc; i = 0 if rieng else k
             x = (a[int(cat[i] * SR):int(cat[i + 1] * SR)] * g).copy(); r = min(int(.012 * SR), len(x) // 2)
             if r: x[:r] *= np.linspace(0, 1, r); x[-r:] *= np.linspace(1, 0, r)
             off = n / SR - cat[i]
             for j in range(*idx[i]): dau.append(round(s[j] + off, 3)); cuoi.append(round(e[j] + off, 3))
+            if vai[sid][k]: ai.append([dau[-len(tx)], cuoi[-1], vai[sid][k]])
             text += tx + '\n'; dau.append(cuoi[-1]); cuoi.append(cuoi[-1])
             z = np.zeros(int(c['nghi'].get(f'{sid}_{k}', c['nghi_doan'] if k < len(ps) - 1 else c['nghi_muc']) * SR), np.float32); out += [x, z]; n += len(x) + len(z)
     x = np.concatenate(out); x = np.tanh(x) if np.abs(x).max() > .98 else x; (da / 'out').mkdir(exist_ok=True); np.save(da / 'out' / 'giong.npy', x)
-    js = json.dumps({'text': text, 's': dau, 'e': cuoi, 'secs': secs, 'dur': len(x) / SR}, ensure_ascii=False)
+    w, h = KHUNG[c['khung']]; mieng = None
+    if that:   # khẩu hình theo tiếng thật
+        sys.path.insert(0, str(GOC.parent / 'scripts')); from lipsync import mouths
+        mieng = mouths((x[::3] * 32767).astype(int).tolist(), SR / 3, c['fps'])
+    js = json.dumps({'text': text, 's': dau, 'e': cuoi, 'secs': secs, 'dur': len(x) / SR, 'w': w, 'h': h, 'fps': c['fps'], 'ai': ai, 'mieng': mieng}, ensure_ascii=False)
     (da / 'web' / 'thoi-gian.js').write_text('window.TL=' + js, encoding='utf-8')
     print(f'Thời lượng {int(len(x) / SR // 60)}:{len(x) / SR % 60:04.1f}' + (f', nhịp nháp chưa có giọng: {", ".join(nhap)}' if nhap else ''))
 
@@ -118,6 +132,9 @@ def kiem(da):
 
 def bang(da, muc, ten, cot=4, w=480, h=270):   # muc: [(giây, chữ)]
     with Trang(da) as t:
+        W, H = t.p.evaluate('[W,H]')
+        if W < H: cot, w = min(len(muc), cot * 2), w * 3 // 5
+        h = w * H // W
         u = t.p.evaluate("""([M,c,w,h])=>{const o=document.createElement('canvas');o.width=c*w;o.height=h*Math.ceil(M.length/c);const g=o.getContext('2d');g.font='18px sans-serif';M.forEach(([i,f],k)=>{const s=typeof i==='number'?SHOTS[i]:SHOTS.find(s=>s.a.startsWith(i));if(!s){console.error('không có cảnh '+i);return}try{draw(s.t0+s.d*f)}catch(e){console.error('cảnh '+s.a+': '+e.message)}const x=(k%c)*w,y=(k/c|0)*h;g.drawImage(cv,x,y,w,h);const T=SHOTS.indexOf(s)+' · '+s.a+' · '+s.d.toFixed(1)+'s';g.fillStyle='#000c';g.fillRect(x,y+h-24,g.measureText(T).width+10,24);g.fillStyle='#fff';g.fillText(T,x+5,y+h-7)});return o.toDataURL('image/jpeg',.88)}""", [muc, cot, w, h])
         luu(ten, u, da); t.bao()
 
@@ -178,7 +195,7 @@ def main():
         except Exception: pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('-d', '--du-an', default='.'); ap.add_argument('lenh'); ap.add_argument('muc', nargs='*')
-    ap.add_argument('--luc', type=float, default=.75); ap.add_argument('--luong', type=int, default=max(1, min(4, (os.cpu_count() or 2) // 2))); ap.add_argument('--sua', action='store_true')
+    ap.add_argument('--luc', type=float, default=.75); ap.add_argument('--luong', type=int, default=max(1, min(4, (os.cpu_count() or 2) // 2))); ap.add_argument('--sua', action='store_true'); ap.add_argument('--mau', default='ke-chuyen')
     a = ap.parse_args(); L = a.lenh; da = Path(a.du_an).resolve()
     if L == 'moi': return moi(a)
     if not (da / 'kb.txt').exists(): sys.exit(f'{da} không phải thư mục dự án (không có kb.txt). Tạo mới: dung.py moi <thư mục>')
@@ -194,9 +211,13 @@ def main():
             for i in D: print(i, len(loi(i)), 'ký tự,', len(D[i]), 'đoạn')
             print(f'Tổng {n} ký tự, {w} tiếng, khoảng {w / 210:.1f} phút')
         elif L == 'giong':
-            for m in a.muc or list(D):
+            gv, ai = cau_hinh(da)['giong_vai'], G.nguoi_noi(da); L = []
+            if set(gv) - {v for x in ai.values() for v in x}: sys.exit('giong_vai có mã không xuất hiện trong kb.txt: ' + ', '.join(set(gv) - {v for x in ai.values() for v in x}))
+            for m in a.muc or list(D):   # mục có nhiều giọng thì đọc riêng từng đoạn
+                L += [f'{m}_{k}' for k in range(len(D[m]))] if '_' not in m and any(v in gv for v in ai[m]) else [m]
+            for m in L:
                 if G.tim(vo, m): print(m, 'đã có tiếng, bỏ qua (xoá file trong vo/ để đọc lại)'); continue
-                G.vbee(vo, m, loi(m)); print('==', m); G.do_moc(vo, m, loi(m))
+                i, _, k = m.partition('_'); G.vbee(vo, m, loi(m), gv.get(ai[i][int(k)]) if k else None); print('==', m); G.do_moc(vo, m, loi(m))
         elif L == 'moc':
             for m in a.muc or [m for m in [*D, *(f'{i}_{k}' for i in D for k in range(len(D[i])))] if G.tim(vo, m)]:
                 if not G.tim(vo, m): sys.exit(f'Không thấy vo/{m}.mp3 (hoặc .wav, .m4a)')
@@ -213,7 +234,7 @@ def main():
     elif L == 'thu':
         if not a.muc: sys.exit('Thiếu tên file: dung.py thu <file.js>')
         with Trang(da) as t:
-            u = t.p.evaluate("""s=>{const F=(0,eval)(s),o=document.createElement('canvas');o.width=1920;o.height=360*Math.ceil(F.length/3);const g=o.getContext('2d');F.forEach((f,k)=>{X=ctxMain;X.setTransform(SS,0,0,SS,0,0);X.globalAlpha=1;SZ='day';X.save();full('#f4ead2');try{f(1.4)}catch(e){console.error('hình '+k+': '+e.message)}X.restore();g.drawImage(cv,(k%3)*640,(k/3|0)*360,640,360)});return o.toDataURL('image/jpeg',.9)}""", (Path(a.muc[0])).read_text(encoding='utf-8'))
+            u = t.p.evaluate("""s=>{const F=(0,eval)(s),o=document.createElement('canvas');o.width=1920;const hh=640*H/W;o.height=hh*Math.ceil(F.length/3);const g=o.getContext('2d');F.forEach((f,k)=>{X=ctxMain;X.setTransform(SS,0,0,SS,0,0);X.globalAlpha=1;SZ='day';X.save();full('#f4ead2');try{f(1.4)}catch(e){console.error('hình '+k+': '+e.message)}X.restore();g.drawImage(cv,(k%3)*640,(k/3|0)*hh,640,hh)});return o.toDataURL('image/jpeg',.9)}""", (Path(a.muc[0])).read_text(encoding='utf-8'))
             luu('thu.jpg', u, da); t.bao()
     elif L == 'kho':
         with Trang(da) as t:
@@ -227,7 +248,7 @@ def main():
     elif L == 'tieng': tieng(da)
     elif L == 'anh-bia':
         with Trang(da) as t:
-            u = t.p.evaluate("""s=>{X=ctxMain;X.setTransform(SS,0,0,SS,0,0);X.globalAlpha=1;SZ='day';X.save();(0,eval)(s)(1.2);X.restore();const o=document.createElement('canvas');o.width=1280;o.height=720;o.getContext('2d').drawImage(cv,0,0,1280,720);return o.toDataURL('image/jpeg',.95)}""", (da / 'web' / 'anh-bia.js').read_text(encoding='utf-8')); luu('anh-bia.jpg', u, da); t.bao()
+            u = t.p.evaluate("""s=>{X=ctxMain;X.setTransform(SS,0,0,SS,0,0);X.globalAlpha=1;SZ='day';X.save();(0,eval)(s)(1.2);X.restore();const o=document.createElement('canvas');o.width=W>H?1280:cv.width;o.height=o.width*H/W;o.getContext('2d').drawImage(cv,0,0,o.width,o.height);return o.toDataURL('image/jpeg',.95)}""", (da / 'web' / 'anh-bia.js').read_text(encoding='utf-8')); luu('anh-bia.jpg', u, da); t.bao()
     elif L == 'xuat': xuat(da, max(1, a.luong))
     elif L == '_xuat': _xuat(da, int(a.muc[0]), int(a.muc[1]))
     else: ap.error(f'không có lệnh "{L}"')

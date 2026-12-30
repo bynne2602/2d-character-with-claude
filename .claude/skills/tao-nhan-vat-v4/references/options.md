@@ -17,7 +17,8 @@ Mục lục: [Nét vẽ](#nét-vẽ) · [Tóc và mũ](#tóc-và-mũ) · [Mặt]
 | `hair` (ngắn) | `short` · `sidePart` rẽ ngôi · `messy` rối · `spikyUp` dựng · `undercut` cạo bên · `crew` đầu đinh · `bowl` bát úp · `bald` hói hai bên · `none` |
 | `hair` (dài, búi) | `bob` · `long` thẳng · `wavy` xoăn sóng · `curly` xoăn bông · `ponytail` · `braid` tết · `pigtails` hai bím · `twinBuns` hai búi · `bun` búi sau · `topknot` búi đỉnh · `ghostLong` tóc ma |
 | `hairC` | màu hex; tóc bạc `#d8d4cc` |
-| `hat` (+ `hatC`) | `nonla` · `khanxep` · `cap` lưỡi trai · `beanie` len · `straw` rơm · `safety` bảo hộ · `shako` mũ lính cận vệ. Đội mũ thì búi trên đỉnh tự ẩn |
+| `hat` (+ `hatC`) | `nonla` · `khanxep` · `cap` lưỡi trai · `beanie` len · `straw` rơm · `safety` bảo hộ · `shako` lính cận vệ · `chef` đầu bếp · `police` · `pirate` · `knight` mũ giáp · `grad` tốt nghiệp · `tophat` chóp cao · `santa` · `wizard` phù thuỷ. Đội mũ thì búi trên đỉnh tự ẩn |
+| `hat` không che tóc | `crown` vương miện · `catears` tai mèo, cáo (mặc định theo màu tóc) · `bunnyears` tai thỏ · `horns` sừng · `headphones` · `dome` mũ kính phi hành gia |
 | `headband` | màu băng đô |
 
 ## Mặt
@@ -47,10 +48,11 @@ Mục lục: [Nét vẽ](#nét-vẽ) · [Tóc và mũ](#tóc-và-mũ) · [Mặt]
 | Khoá | Giá trị |
 | --- | --- |
 | `build` | `normal` · `child` · `slim` · `tall` · `stout` · `broad` vai rộng |
-| `outfit` | `shirt` áo khoác mở cổ · `ao` cài chéo · `tee` · `blouse` phòng thí nghiệm · `hoodie` · `suit` vest · `sweater` len · `overalls` yếm (màu yếm = `pants`) · `puffer` áo phao · `student` đồng phục · `dress` váy xoè · `aodai` · `fur` áo da thú vắt vai (đốm = `patternC`) |
+| `outfit` | `shirt` áo khoác mở cổ · `ao` cài chéo · `tee` · `blouse` phòng thí nghiệm · `hoodie` · `suit` vest · `sweater` len · `overalls` yếm (màu yếm = `pants`) · `puffer` áo phao · `student` đồng phục · `dress` váy xoè · `aodai` · `fur` áo da thú vắt vai (đốm = `patternC`) · `armor` giáp · `robe` áo thụng dài (vua, phù thuỷ, lễ phục) · `uniform` sắc phục có cà vạt, phù hiệu · `space` đồ du hành, robot |
 | `shirt` / `pants` / `trim` | màu áo / quần / phần nhấn (ve áo, cà vạt, khăn quàng, viền váy tuỳ `outfit`) |
 | `pattern` (+ `patternC`) | `stripes` · `plaid` · `dots` · `flowers` |
-| `sash` / `scarf` | màu đai lưng / khăn quàng cổ |
+| `sash` / `scarf` / `cape` | màu đai lưng / khăn quàng cổ / áo choàng sau lưng |
+| `ghost: true` | hồn ma: trong mờ, lơ lửng; đi với `hair: 'ghostLong'`, `expr: 'hollow'` |
 | `details` | `patch` · `pocket` · `buttons` · `apron` · `strap` · `thocam` (+ `thocam: [nền, viền, hoa]`) · `plain` (áo thun không sọc, da thú không đốm) · `collar` cổ lông (+ `furC`) · `bone` vòng răng thú, `sash2` thắt lưng (chỉ với `fur`) |
 
 ## Tay

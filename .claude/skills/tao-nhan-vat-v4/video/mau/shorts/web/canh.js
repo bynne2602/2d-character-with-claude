@@ -1,0 +1,10 @@
+// ===== Cảnh: cụm từ mở cảnh chép đúng nguyên văn trong kb.txt (bỏ phần [MÃ]), theo thứ tự =====
+SH('Ba kiểu học sinh', (t, d, q) => { lop(t); v('THAO', 170, 1060, 1.1, t, { expr: 'smug' }); v('BAO', 560, 1060, 1.1, t, { expr: 'scared' }); v('MINH', 365, 1120, 1.35, t, { expr: 'surprised' }); TB('3 KIỂU', 250, 170, t, .05); TB('QUÊN LÀM BÀI', 400, 90, t, q('quên'), '#fff'); }, { sfx: [['ding', .1]] });
+SH('Kiểu một', t => { rays('#f08a5a', '#e87e4c', t); v('MINH', 360, 1130, 1.6, t, { expr: 'cry' }); kieu('1', 'DIỄN VIÊN', '#d8402f', t); }, { sfx: [['whoosh', .05]] });
+SH('Cô ơi, con chó', (t, d, q) => { lop(t, 560); v('MINH', 340, 1140, 1.7, t, { expr: 'cry', pose: t > q('ăn mất') ? 'chest' : 'idle' }); G(VO, 560, 360, 1.3 * pop(t, .3), 10 * sin(t * 5)); if (t > q('ăn mất')) D(p('M600 250a70 70 0 0 0 60 90l30 -100z', '#f3ecd0', 0)); });
+SH('Nhà em nuôi cá', (t, d) => { lop(t, 760); cam(mv(t, 0, d, 1, 1.1), 360, 760); v('HANH', 360, 1150, 1.7, t, { expr: 'suspicious', pose: 'think' }); }, { sfx: [['off', .2]] });
+SH('Kiểu hai', t => { rays('#5a86c8', '#4e7abc', t); v('THAO', 370, 1130, 1.6, t, { expr: 'smug' }); kieu('2', 'LUẬT SƯ', '#2f4f9a', t); }, { sfx: [['whoosh', .05]] });
+SH('Thưa cô', (t, d, q) => { lop(t, 640); cam(mv(t, 0, d, 1, 1.12), 360, 760); v('THAO', 370, 1140, 1.7, t, { expr: 'normal', pose: t > q('cô chưa nói') ? 'point' : 'hold' }); });
+SH('Kiểu ba', t => { rays('#6ab87a', '#5eac6e', t); v('BAO', 360, 1130, 1.6, t, { expr: 'tired' }); kieu('3', 'TRUNG THỰC', '#2f7a4a', t); }, { sfx: [['whoosh', .05]] });
+SH('Em làm rồi', (t, d, q) => { lop(t, 600); const g = t > q('sai hết'); v('BAO', 340, 1140, 1.7, t, { expr: g ? 'cry' : 'normal', pose: g ? 'scratch' : 'hold' }); if (g) T('0', 550, 420, 230, '#e8382f', { k: pop(t, q('sai hết')), r: 8, sw: 26, sc: '#fff' }); });
+SH('Trời ơi', (t, d) => { lop(t, 640); v('MINH', 110, 900, .85, t, { expr: 'happy', pose: 'clap' }); v('THAO', 610, 900, .85, t, { expr: 'happy', pose: 'clap' }); v('HANH', 230, 1130, 1.25, t, { expr: 'happy', pose: 'cheer' }); v('BAO', 510, 1150, 1.15, t, { expr: 'surprised', flip: true }); confetti(t); }, { sfx: [['cheer', .2]] });

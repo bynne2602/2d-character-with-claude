@@ -1,9 +1,9 @@
 ---
 name: tao-nhan-vat-v4
-description: Tạo, thiết kế, chỉnh nhân vật hoạt hình 2D và côn trùng hoạt hình theo phong cách "lật đật phẳng" (đầu tròn to, không cổ, không chân, không cánh tay, viền mực đều, màu phẳng), giữ nhân vật giống hệt nhau ở mọi cảnh, rồi xuất bảng nhân vật PNG để duyệt. Dùng mỗi khi người dùng muốn tạo nhân vật 2D, thêm vai, bảng biểu cảm, động tác tay, character sheet, vẽ côn trùng hay con vật hoạt hình, đặt nhân vật vào cảnh, làm nhân vật nói khớp giọng đọc, dựng video hoạt hình "1 vs 100", "A vs B", mô phỏng sinh tồn, đám đông, zombie, hoặc hỏi "nhân vật này nên trông thế nào", kể cả khi không nói chữ "skill".
+description: Tạo, thiết kế, chỉnh nhân vật hoạt hình 2D và côn trùng hoạt hình theo phong cách "lật đật phẳng" (đầu tròn to, không cổ, không chân, không cánh tay, viền mực đều, màu phẳng), giữ nhân vật giống hệt nhau ở mọi cảnh, rồi xuất bảng nhân vật PNG để duyệt. Dùng mỗi khi người dùng muốn tạo nhân vật 2D, thêm vai, bảng biểu cảm, động tác tay, character sheet, vẽ côn trùng hay con vật hoạt hình, đặt nhân vật vào cảnh, làm nhân vật nói khớp giọng đọc, dựng phim hoạt hình 2D thuộc bất kỳ thể loại nào (kể chuyện, cổ tích, học đường, gia đình, hài, kinh dị, giải thích kiến thức, quảng cáo, Shorts dọc, đối đầu "A vs B"), hoặc hỏi "nhân vật này nên trông thế nào", kể cả khi không nói chữ "skill".
 ---
 
-# Tạo nhân vật lật đật phẳng
+# Tạo nhân vật và phim hoạt hình lật đật phẳng
 
 Nhân vật người vẽ bằng `flatChar(x, yChân, scale, khaiBáo)`, côn trùng bằng `flatBug(x, yĐất, scale, khaiBáo)`. Việc của skill là biến lời tả thành **một khai báo JS**, xuất bảng để người dùng duyệt, rồi dùng đúng khai báo đó ở mọi cảnh.
 
@@ -12,6 +12,16 @@ Không vẽ nhân vật bằng SVG tay: vẽ tay là nguồn gốc của việc 
 Thư mục skill dưới đây viết là `${CLAUDE_SKILL_DIR}` (nơi chứa file này). Nếu không được thay tự động, dùng đường dẫn thật của thư mục.
 
 ## Quy trình
+
+### 0. Xem dàn mẫu
+
+`examples/dan-nhan-vat.json` có 60 nhân vật và 12 côn trùng, chia theo thể loại: học đường, gia đình, nghề nghiệp, công sở, cổ trang, cổ tích, phiêu lưu, vũ trụ, kinh dị, thiếu nhi. Người dùng chưa rõ muốn gì thì cho họ xem ảnh trước:
+
+```bash
+python ${CLAUDE_SKILL_DIR}/scripts/render_gallery.py -o out/nhan-vat --nhom co-tich,hoc-duong   # bỏ --nhom để vẽ tất cả
+```
+
+Vai mẫu gần đúng ý thì chép `def` rồi đổi màu, tóc, trang phục. Vai chính của người dùng nên khác mẫu ít nhất ba mục ở bước 1, để không đụng hàng.
 
 ### 1. Chốt nét nhận diện
 
@@ -70,9 +80,18 @@ svg.innerHTML = flatChar(400, 900, 1.2, { ...NAM, alive: true, ...diễn, mouth:
 - Vai đứng yên quá một giây thì bật `alive: true`.
 - Thumbnail dùng `level: 2`.
 
-### 6. Dựng cả video "A vs B"
+### 6. Dựng cả video
 
-Cần video hoàn chỉnh từ kịch bản (1 vs 100, hai phe, sinh tồn, có đám đông, bảng điểm, giọng đọc) thì đọc `references/video.md` và dùng `video/dung.py`: có sẵn 21 kho bối cảnh, đồ vật, nhân vật, khớp cảnh theo lời, tiếng động và lệnh xuất MP4. Không tự dựng lại từ đầu.
+Cần video hoàn chỉnh từ kịch bản, thể loại nào cũng vậy, thì đọc `references/video.md` và dùng `video/dung.py`: có sẵn 23 kho bối cảnh, đồ vật, nhân vật, khớp cảnh theo lời, thoại nhiều vai tự mấp máy, tiếng động và lệnh xuất MP4. Không tự dựng lại từ đầu. Chọn mẫu gần nhất để bắt đầu:
+
+| `--mau` | Hợp với |
+| --- | --- |
+| `ke-chuyen` | phim có cốt truyện và thoại: gia đình, học đường, cổ tích, cổ trang, hài, kinh dị |
+| `giai-thich` | kiến thức, khoa học, hướng dẫn, giới thiệu sản phẩm |
+| `shorts` | video dọc 9:16 cho Shorts, TikTok, Reels |
+| `doi-dau` | hai phe, đám đông, bảng điểm, sinh tồn |
+
+Thể loại là do nội dung người dùng yêu cầu. Đừng tự thêm bảng điểm, hai phe hay câu cảnh báo vào video không phải đối đầu.
 
 ## Chuẩn hình
 
