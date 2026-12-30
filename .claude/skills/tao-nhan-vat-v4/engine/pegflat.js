@@ -137,6 +137,7 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
   const EXPRS = ['normal', 'happy', 'angry', 'sad', 'surprised', 'scared', 'tired', 'closed', 'squeeze', 'hollow', 'suspicious', 'disgust', 'smug', 'cry'];
   const EXPR_ALIAS = { calm: 'normal', smile: 'happy', stern: 'angry', binhthuong: 'normal', vui: 'happy', gian: 'angry', buon: 'sad', ngacnhien: 'surprised', so: 'scared' };
   function face(o, pal, t) {
+    if (o.mat) return [o.mat + (o.mustache ? shape(`M${FX - 34} 36 Q${FX - 15} 18 ${FX} 29 Q${FX + 15} 18 ${FX + 34} 36 Q${FX} 40 ${FX - 34} 36Z`, o.mustacheC || pal.hair, 6) : ''), o.matOv || ''];   // mặt vẽ riêng (thumbnail)
     const M = o.marks || [], seed = o.seed || 7, look = o.look || 0, [XL, XR] = eyesX(o);
     const strong = o.level === 2, es = (o.eyeSize || 1) * (strong ? 1.22 : 1), up = (es - 1) * 17 + (['big', 'lash'].includes(o.eyes) || (o.fine && !o.eyes) ? 7 : 0);   // up: lông mày nhường chỗ cho mắt to
     const W = (x, q) => es === 1 ? q : grp(q, `translate(${n(x * (1 - es))} ${n(EY * (1 - es))}) scale(${n(es * 100) / 100})`);
@@ -146,7 +147,8 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
     if (blink && ['normal', 'tired', 'angry', 'sad'].includes(e)) e = e === 'normal' || e === 'tired' ? 'closed' : e + 'Blink';
     const white = M.includes('browsWhite'), bc = white ? '#f4f1ea' : INK;
     const brow = (d, lw = 7) => { const q = (white ? line(d, lw + 6) : '') + line(d, lw, bc); return up ? grp(q, `translate(0 ${n(-up)})`) : q; };
-    const kind = o.eyes || (o.fine ? 'big' : 'dot'), iris = o.eyeC || '#6b4226', out = (x) => x < FX ? -1 : 1;
+    const droop = o.eyes === 'lash' && ['tired', 'sad', 'suspicious', 'smug', 'angry', 'disgust'].includes(e);   // mi trên bị mí sụp cắt thành đốm đen nên bỏ mi
+    const kind = droop ? 'big' : o.eyes || (o.fine ? 'big' : 'dot'), iris = o.eyeC || '#6b4226', out = (x) => x < FX ? -1 : 1;
     const ring = (x, r1, r2) => o.fine || o.eyeC ? ell(x + look, EY + 1, r1, r2, INK) + ell(x + look, EY + 3, r1 - 2.6, r2 - 3, iris) + ell(x + look, EY, r1 * .5, r2 * .55, INK) + ell(x + look + 3, EY - 6, 3.4, 4, '#fff') + ell(x + look - 3, EY + 7, 1.7, 1.9, '#fff') : ell(x + look, EY + 1, r1, r2, INK) + ell(x + look + 3, EY - 5, 3, 3.6, '#fff');
     const oval = (x) => W(x, kind === 'dot' ? ell(x, EY, 12, 16, '#fff') + ell(x + look, EY + 1, 7.5, 11, INK)
       : kind === 'narrow' ? ell(x, EY + 2, 15, 9, '#fff') + ell(x + look, EY + 2, 6.5, 8, INK) + ell(x + look + 2, EY - 1, 2, 2, '#fff') + line(`M${x - 15} ${EY - 1} Q${x} ${EY - 12} ${x + 15} ${EY - 1}`, 5.5)
@@ -178,7 +180,7 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
         ov += grp(line('M-11 -4 Q-4 -4 -4 -11 M4 -11 Q4 -4 11 -4 M11 4 Q4 4 4 11 M-4 11 Q-4 4 -11 4', 5.5, '#ff5244'), 'translate(70 -66)');
         mouth = true; break;
       case 'sad': case 'sadBlink':
-        s += e === 'sad' ? oval(XL) + oval(XR) + lid(XL, .42, -4) + lid(XR, .42, 4) : shut(XL) + shut(XR);
+        s += e === 'sad' ? oval(XL) + oval(XR) + lid(XL, .34, 7) + lid(XR, .34, -7) : shut(XL) + shut(XR);
         s += browSad; mo += line(`M${FX - 10} 60 Q${FX} 52 ${FX + 10} 60`, 6);
         s += shape(`M${XL - 6} ${EY + 22} q9 14 0 22 q-9 -8 0 -22Z`, '#86cdf2', 4);
         mouth = true; break;
@@ -270,6 +272,7 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
     const c = o.hatC;
     switch (o.hat) {
       case 'nonla': return shape('M-138 -40 Q-60 -108 0 -166 Q60 -108 138 -40 Q0 -12 -138 -40Z', c || '#ead9a6') + line('M-92 -74 Q0 -48 92 -74 M-52 -112 Q0 -94 52 -112', 3.5, shade(c || '#ead9a6', -.25));
+      case 'shako': return shape('M-84 -52 L-74 -196 Q0 -216 74 -196 L84 -52 Q0 -86 -84 -52Z', c || '#26262e') + shape('M-100 -44 Q0 -92 100 -44 Q0 -62 -100 -44Z', '#15151b') + shape('M0 -160 L20 -132 L0 -104 L-20 -132Z', '#ffd23f');
       case 'khanxep': return shape('M-104 -30 C-112 -100 -58 -128 0 -128 C58 -128 112 -100 104 -30 Q0 -72 -104 -30Z', c || '#26262e') + line('M-98 -56 Q0 -98 98 -56 M-84 -82 Q0 -118 84 -82', 4, shade(c || '#26262e', .3));
       case 'beanie': return shape('M-106 -26 C-108 -104 -54 -134 0 -134 C54 -134 106 -104 104 -32 Q0 -60 -106 -26Z', c || '#4a7fb5') + shape('M-110 -20 Q0 -56 107 -26 L108 -56 Q0 -88 -110 -50Z', shade(c || '#4a7fb5', -.2)) + ell(0, -140, 17, 16, shade(c || '#4a7fb5', .35), 7);
       case 'straw': return shape('M-74 -58 Q-72 -140 0 -140 Q72 -140 74 -58Z', c || '#e6c878') + shape('M-76 -56 Q0 -36 76 -56 L75 -80 Q0 -60 -75 -80Z', '#b0573a', 6) + shape('M-150 -44 Q0 -84 150 -44 Q132 -18 0 -30 Q-132 -18 -150 -44Z', c || '#e6c878');
@@ -362,6 +365,14 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
       s += shape(`M-26 -234 V-204 Q${bx} -194 ${bx + 32} -204 V-234Z`, pal.shirt, 6) + line(`M${bx + 2} -200 Q${bx + 32} -182 ${bx + 56} -170`, 5.5) + ell(bx + 14, -193, 4, 4, '#e8c14a', 3) + ell(bx + 36, -180, 4, 4, '#e8c14a', 3)
         + `<path d="M-100 -52 H100 V-16 Q0 -8 -100 -16Z" fill="${pal.shirt}"/>` + line('M-100 -14 Q0 -6 58 -13', 6) + `<path d="M46 -96 L110 -110 V-12 H60Z" fill="${pal.pants}"/>` + line('M46 -98 L60 -12', 6)
         + (o.pattern ? '' : [[-26, -92, 1], [2, -66, .8], [-34, -52, .7]].map(([x, y, k]) => grp([0, 72, 144, 216, 288].map(a => ell(Math.cos(a / 57.3) * 9, Math.sin(a / 57.3) * 9, 6.5, 6.5, o.trim || '#fff6e6')).join('') + ell(0, 0, 5, 5, '#e8c14a'), `translate(${x} ${y}) scale(${k})`)).join(''));
+    } else if (fit === 'fur') {   // áo da thú vắt một vai, gấu răng cưa
+      const dk2 = shade(pal.shirt, -.3), sp = o.patternC || dk2;
+      s += `<rect x="-95" y="-58" width="190" height="80" fill="${pal.skin}"/>` + shape('M-100 -240 H100 V-58 L84 -34 L66 -56 L48 -30 L30 -54 L10 -30 L-8 -54 L-28 -30 L-46 -56 L-64 -32 L-82 -56 L-100 -40Z', pal.shirt, 6.5)
+        + shape('M100 -240 V-150 L78 -170 L66 -152 L48 -180 L34 -166 L18 -196 L4 -186 L-12 -212 L-24 -206 L-34 -240Z', pal.skin, 6)
+        + (det.includes('plain') ? '' : ell(-48, -150, 11, 8, sp) + ell(-16, -116, 13, 9, sp) + ell(34, -128, 10, 7, sp) + ell(-52, -88, 10, 7, sp) + ell(12, -80, 9, 7, sp) + ell(52, -92, 11, 8, sp))
+        + line('M-62 -118 l-5 9 M-30 -178 l-5 9 M24 -100 l-5 9 M58 -118 l-5 9 M-20 -70 l-5 9', 4, dk2);
+      if (det.includes('bone')) s += line('M-40 -216 Q8 -150 56 -216', 4.5) + [[-26,-196,20],[-8,-184,10],[10,-180,0],[28,-184,-10],[44,-196,-20]].map(([x,y,r]) => grp(shape('M-5 0 H5 L1 20Z', '#fbf3dd', 4), `translate(${x} ${y}) rotate(${r})`)).join('');
+      if (det.includes('sash2')) s += shape(band(-92, 14), dk2, 5.5);
     } else if (blouse) {   // áo blouse phòng thí nghiệm: ve rộng, hai túi, lộ áo trong
       s += shape(`M-30 -228 L${bx} -118 L${bx + 38} -228Z`, o.trim || '#6fa8c9', 6) + shape(`M-50 -228 L-30 -228 L${bx} -118 L${bx - 14} -104 L-40 -176Z`, pal.shirt, 6) + shape(`M${bx + 58} -228 L${bx + 38} -228 L${bx} -118 L${bx + 14} -104 L${bx + 46} -176Z`, pal.shirt, 6)
         + line(`M${bx} -112 V-40 M-54 -84 h30 v24 h-30z M${bx + 28} -84 h30 v24 h-30z`, 5) + ell(bx + 12, -92, 4, 4, INK) + ell(bx + 12, -66, 4, 4, INK);
@@ -380,6 +391,7 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
     if (det.includes('strap')) s += line('M-50 -214 L52 -44', 22) + line('M-50 -214 L52 -44', 11, '#6a5232');
     if (o.fine) s += `<path d="M-130 -240 H-46 Q-34 -130 -54 14 H-130Z" fill="${INK}" opacity=".13"/><path d="M-70 -226 Q8 -186 84 -226 V-206 Q8 -166 -70 -206Z" fill="${INK}" opacity=".16"/>` + (['puffer', 'sweater', 'dress', 'blouse', 'hoodie', 'aodai', 'overalls'].includes(fit) ? '' : line('M-58 -74 q12 10 24 9 M62 -80 q-11 10 -22 10' + (det.includes('pocket') ? '' : ' M58 -166 q-8 12 -6 24'), 4, shade(pal.shirt, -.34)));   // mảng tối phẳng + nếp vải
     s += '</g></g>' + line(B);
+    if (det.includes('collar')) s += grp(shape('M-86 -206 q-8 -20 14 -22 q6 -18 26 -10 q14 -12 30 0 q16 -10 30 0 q16 -10 30 2 q22 -4 22 14 q18 8 4 24 q2 18 -20 14 q-8 16 -28 6 q-14 14 -32 2 q-16 14 -32 0 q-18 10 -28 -6 q-22 2 -16 -24z', o.furC || '#f1e4cc', 6.5), `translate(0 ${n(220 * (1 - ky))})`);
     if (o.scarf) s += grp(shape(`M${bx + 14} -196 L${bx + 40} -200 L${bx + 48} -132 L${bx + 22} -128Z`, shade(o.scarf, -.14), 7) + shape('M-70 -222 Q0 -196 76 -222 Q88 -198 72 -186 Q0 -164 -66 -186 Q-82 -200 -70 -222Z', o.scarf, 7), `translate(0 ${n(220 * (1 - ky))})`);
     return s;
   }
@@ -496,12 +508,12 @@ spikyUp: (c, o) => ({ ear: true, front: o && o.hat ? shape(cap(192, -18, 'L84 -3
 
   // ---------------------------------------------------------------- soát khai báo
   const OPTS = {
-    outfit: ['shirt', 'ao', 'tee', 'blouse', 'hoodie', 'suit', 'sweater', 'overalls', 'puffer', 'student', 'dress', 'aodai'], hat: ['nonla', 'khanxep', 'cap', 'beanie', 'straw', 'safety'],
+    outfit: ['shirt', 'ao', 'tee', 'blouse', 'hoodie', 'suit', 'sweater', 'overalls', 'puffer', 'student', 'dress', 'aodai', 'fur'], hat: ['nonla', 'khanxep', 'cap', 'beanie', 'straw', 'safety', 'shako'],
     eyes: ['dot', 'big', 'lash', 'narrow'], nose: ['none', 'dot', 'round', 'long'], brows: ['none', 'thin', 'thick'], face: ['round'].concat(Object.keys(JAW)), pattern: ['stripes', 'plaid', 'dots', 'flowers'], build: Object.keys(BUILD), beard: ['goatee', 'long'], mouth: MOUTHS, pose: POSES,
-    marks: ['freckles', 'bandaid', 'stubble', 'wrinkles', 'mole', 'scar', 'glasses', 'squareGlasses', 'sunglasses', 'earring', 'browsWhite'], details: ['patch', 'pocket', 'buttons', 'apron', 'strap', 'thocam', 'plain'],
+    marks: ['freckles', 'bandaid', 'stubble', 'wrinkles', 'mole', 'scar', 'glasses', 'squareGlasses', 'sunglasses', 'earring', 'browsWhite'], details: ['patch', 'pocket', 'buttons', 'apron', 'strap', 'thocam', 'plain', 'bone', 'collar', 'sash2'],
   };
   const COLORS = ['hairC', 'skin', 'shirt', 'pants', 'sash', 'trim', 'headband', 'scarf', 'hatC', 'beardC', 'mustacheC', 'holdC', 'eyeC', 'patternC'];
-  const KEYS = COLORS.concat(Object.keys(OPTS), ['hair', 'expr', 'mustache', 'look', 'blink', 'talk', 'voice', 'level', 'fine', 'eyeSize', 'eyeGap', 'blush', 'alive', 'walk', 'shiver', 'tilt', 'flip', 'ghost', 'opacity', 'seed', 't', 'thocam', 'squash', 'handK', 'peg']);
+  const KEYS = COLORS.concat(['furC'], Object.keys(OPTS), ['hair', 'expr', 'mustache', 'look', 'blink', 'talk', 'voice', 'level', 'fine', 'eyeSize', 'eyeGap', 'blush', 'alive', 'walk', 'shiver', 'tilt', 'flip', 'ghost', 'opacity', 'seed', 't', 'thocam', 'squash', 'handK', 'peg', 'mat', 'matOv']);
   const HEX = /^#[0-9a-f]{6}$/i;
   const dist = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return d[a.length][b.length]; };
   const near = (v, list) => { const [w, k] = list.map(q => [q, dist(String(v).toLowerCase(), q.toLowerCase())]).sort((a, b) => a[1] - b[1])[0]; return k <= 3 ? ` Có phải "${w}"?` : ` Có: ${list.join(', ')}.`; };

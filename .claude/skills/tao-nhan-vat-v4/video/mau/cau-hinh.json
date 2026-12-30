@@ -1,0 +1,10 @@
+{
+  "tieu_de": "1 Bà Ngoại vs 100 Zombie",
+  "toc_do": 1.0,
+  "nghi": { "01_1": 0.5 },
+  "bo_tieng": [],
+  "do_to_tieng": 1.0,
+  "do_to": -16,
+  "fps": 24,
+  "crf": 18
+}

@@ -1,6 +1,6 @@
 ---
 name: tao-nhan-vat-v4
-description: Tạo, thiết kế, chỉnh nhân vật hoạt hình 2D và côn trùng hoạt hình theo phong cách "lật đật phẳng" (đầu tròn to, không cổ, không chân, không cánh tay, viền mực đều, màu phẳng), giữ nhân vật giống hệt nhau ở mọi cảnh, rồi xuất bảng nhân vật PNG để duyệt. Dùng mỗi khi người dùng muốn tạo nhân vật 2D, thêm vai, bảng biểu cảm, động tác tay, character sheet, vẽ côn trùng hay con vật hoạt hình, đặt nhân vật vào cảnh, làm nhân vật nói khớp giọng đọc, hoặc hỏi "nhân vật này nên trông thế nào", kể cả khi không nói chữ "skill".
+description: Tạo, thiết kế, chỉnh nhân vật hoạt hình 2D và côn trùng hoạt hình theo phong cách "lật đật phẳng" (đầu tròn to, không cổ, không chân, không cánh tay, viền mực đều, màu phẳng), giữ nhân vật giống hệt nhau ở mọi cảnh, rồi xuất bảng nhân vật PNG để duyệt. Dùng mỗi khi người dùng muốn tạo nhân vật 2D, thêm vai, bảng biểu cảm, động tác tay, character sheet, vẽ côn trùng hay con vật hoạt hình, đặt nhân vật vào cảnh, làm nhân vật nói khớp giọng đọc, dựng video hoạt hình "1 vs 100", "A vs B", mô phỏng sinh tồn, đám đông, zombie, hoặc hỏi "nhân vật này nên trông thế nào", kể cả khi không nói chữ "skill".
 ---
 
 # Tạo nhân vật lật đật phẳng
@@ -69,6 +69,10 @@ svg.innerHTML = flatChar(400, 900, 1.2, { ...NAM, alive: true, ...diễn, mouth:
 - Đổi biểu cảm hoặc động tác bằng `FLAT.act`, để không nhảy hình đột ngột.
 - Vai đứng yên quá một giây thì bật `alive: true`.
 - Thumbnail dùng `level: 2`.
+
+### 6. Dựng cả video "A vs B"
+
+Cần video hoàn chỉnh từ kịch bản (1 vs 100, hai phe, sinh tồn, có đám đông, bảng điểm, giọng đọc) thì đọc `references/video.md` và dùng `video/dung.py`: có sẵn 21 kho bối cảnh, đồ vật, nhân vật, khớp cảnh theo lời, tiếng động và lệnh xuất MP4. Không tự dựng lại từ đầu.
 
 ## Chuẩn hình
 

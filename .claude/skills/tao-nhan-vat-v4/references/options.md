@@ -17,7 +17,7 @@ Mục lục: [Nét vẽ](#nét-vẽ) · [Tóc và mũ](#tóc-và-mũ) · [Mặt]
 | `hair` (ngắn) | `short` · `sidePart` rẽ ngôi · `messy` rối · `spikyUp` dựng · `undercut` cạo bên · `crew` đầu đinh · `bowl` bát úp · `bald` hói hai bên · `none` |
 | `hair` (dài, búi) | `bob` · `long` thẳng · `wavy` xoăn sóng · `curly` xoăn bông · `ponytail` · `braid` tết · `pigtails` hai bím · `twinBuns` hai búi · `bun` búi sau · `topknot` búi đỉnh · `ghostLong` tóc ma |
 | `hairC` | màu hex; tóc bạc `#d8d4cc` |
-| `hat` (+ `hatC`) | `nonla` · `khanxep` · `cap` lưỡi trai · `beanie` len · `straw` rơm · `safety` bảo hộ. Đội mũ thì búi trên đỉnh tự ẩn |
+| `hat` (+ `hatC`) | `nonla` · `khanxep` · `cap` lưỡi trai · `beanie` len · `straw` rơm · `safety` bảo hộ · `shako` mũ lính cận vệ. Đội mũ thì búi trên đỉnh tự ẩn |
 | `headband` | màu băng đô |
 
 ## Mặt
@@ -25,7 +25,7 @@ Mục lục: [Nét vẽ](#nét-vẽ) · [Tóc và mũ](#tóc-và-mũ) · [Mặt]
 | Khoá | Giá trị |
 | --- | --- |
 | `face` | `round` (mặc định) · `oval` · `pointed` cằm nhọn · `square` hàm vuông · `chubby` má phính |
-| `eyes` (+ `eyeC`) | `dot` chấm đen · `big` to có tròng · `lash` có mi · `narrow` hẹp dài |
+| `eyes` (+ `eyeC`) | `dot` chấm đen · `big` to có tròng · `lash` có mi (tự bỏ mi khi biểu cảm làm mí sụp) · `narrow` hẹp dài |
 | `eyeSize` / `eyeGap` | 0.8–1.5 (mặc định 1) / khoảng cách hai mắt (mặc định 60) |
 | `nose` | `none` · `dot` · `round` · `long` |
 | `brows` | `none` · `thin` · `thick` |
@@ -40,16 +40,18 @@ Mục lục: [Nét vẽ](#nét-vẽ) · [Tóc và mũ](#tóc-và-mũ) · [Mặt]
 
 `level: 2` là bản mạnh, dành cho thumbnail và cao trào.
 
+`mat` (+ `matOv`): chuỗi SVG tự vẽ thay cho cả khuôn mặt (lớp trên tóc), chỉ dùng cho thumbnail cần nét mặt đặc biệt.
+
 ## Thân và trang phục
 
 | Khoá | Giá trị |
 | --- | --- |
 | `build` | `normal` · `child` · `slim` · `tall` · `stout` · `broad` vai rộng |
-| `outfit` | `shirt` áo khoác mở cổ · `ao` cài chéo · `tee` · `blouse` phòng thí nghiệm · `hoodie` · `suit` vest · `sweater` len · `overalls` yếm (màu yếm = `pants`) · `puffer` áo phao · `student` đồng phục · `dress` váy xoè · `aodai` |
+| `outfit` | `shirt` áo khoác mở cổ · `ao` cài chéo · `tee` · `blouse` phòng thí nghiệm · `hoodie` · `suit` vest · `sweater` len · `overalls` yếm (màu yếm = `pants`) · `puffer` áo phao · `student` đồng phục · `dress` váy xoè · `aodai` · `fur` áo da thú vắt vai (đốm = `patternC`) |
 | `shirt` / `pants` / `trim` | màu áo / quần / phần nhấn (ve áo, cà vạt, khăn quàng, viền váy tuỳ `outfit`) |
 | `pattern` (+ `patternC`) | `stripes` · `plaid` · `dots` · `flowers` |
 | `sash` / `scarf` | màu đai lưng / khăn quàng cổ |
-| `details` | `patch` · `pocket` · `buttons` · `apron` · `strap` · `thocam` (+ `thocam: [nền, viền, hoa]`) · `plain` (áo thun không sọc) |
+| `details` | `patch` · `pocket` · `buttons` · `apron` · `strap` · `thocam` (+ `thocam: [nền, viền, hoa]`) · `plain` (áo thun không sọc, da thú không đốm) · `collar` cổ lông (+ `furC`) · `bone` vòng răng thú, `sash2` thắt lưng (chỉ với `fur`) |
 
 ## Tay
 
